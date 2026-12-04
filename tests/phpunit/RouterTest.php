@@ -191,4 +191,13 @@ final class RouterTest extends TestCase
         \QrRedirect\Links\Links::update((int) $link['id'], ['target_url' => 'https://frascella.dev/lavori/']);
         $this->assertSame('https://frascella.dev/lavori/', Router::resolve($this->request('/qr'))?->location);
     }
+
+    public function test_the_check_is_told_apart_without_storage(): void
+    {
+        $this->assertFalse(Router::is_check($this->request('/qr')));
+        $this->assertFalse(Router::is_check($this->request('/qr', 'GET', [], ['x-qr-redirect-check' => 'guess'])));
+        $this->assertTrue(Router::is_check($this->request('/qr', 'GET', [], ['x-qr-redirect-check' => Router::check_token()])));
+        $this->assertTrue(Router::is_check($this->request('/qr', 'GET', [], ['x-qr-redirect-check' => Router::check_token(intdiv(time(), 60) - 1)])), 'A minute boundary in between.');
+        $this->assertFalse(Router::is_check($this->request('/qr', 'GET', [], ['x-qr-redirect-check' => Router::check_token(intdiv(time(), 60) - 5)])), 'Old tokens expire.');
+    }
 }

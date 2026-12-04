@@ -21,7 +21,6 @@ final class Router
 {
     /** The header the Settings → Check button sends, to be told apart from a visitor. */
     public const CHECK_HEADER = 'x-qr-redirect-check';
-    public const CHECK_TRANSIENT = 'qr_redirect_check_token';
 
     public static function boot(): void
     {
@@ -107,7 +106,20 @@ final class Router
     public static function is_check(Request $request): bool
     {
         $sent = $request->header(self::CHECK_HEADER);
-        $token = get_transient(self::CHECK_TRANSIENT);
-        return $sent !== '' && is_string($token) && hash_equals($token, $sent);
+        if ($sent === '') {
+            return false;
+        }
+        $minute = intdiv(time(), 60);
+        return hash_equals(self::check_token($minute), $sent) || hash_equals(self::check_token($minute - 1), $sent);
+    }
+
+    /**
+     * The check's token for a minute: an HMAC with the site's salt, nothing stored. A token
+     * kept in a transient would not reach the web process when the check runs from WP-CLI
+     * and the object cache is per process (APCu, as on CloudGround).
+     */
+    public static function check_token(?int $minute = null): string
+    {
+        return hash_hmac('sha256', 'qr-redirect-check|' . ($minute ?? intdiv(time(), 60)), wp_salt('nonce'));
     }
 }

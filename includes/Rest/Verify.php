@@ -4,7 +4,7 @@
  * The Check button of the settings: asks the site for one of its links, as a visitor
  * would, and reads the answer: the code, the Location, the cache headers.
  *
- * The request carries a one-time token in X-QR-Redirect-Check. When the plugin itself
+ * The request carries a token in X-QR-Redirect-Check (an HMAC of the minute with the site's salt). When the plugin itself
  * answers, it echoes "X-QR-Redirect-Check: fresh" and records nothing; when the answer
  * lacks it, something in front of WordPress (a caching plugin, the host, Cloudflare)
  * answered from its cache — and a new destination would not reach people.
@@ -39,8 +39,7 @@ final class Verify
         }
 
         $url = Links::short_url((string) $link['slug']);
-        $token = wp_generate_password(32, false);
-        set_transient(Router::CHECK_TRANSIENT, $token, 2 * MINUTE_IN_SECONDS);
+        $token = Router::check_token();
         /** The address the check requests: a local copy behind Docker may need another host. */
         $request_url = (string) apply_filters('qr_redirect_loopback_url', $url);
         $response = wp_remote_get($request_url, [
@@ -49,7 +48,6 @@ final class Verify
             'headers' => [Router::CHECK_HEADER => $token, 'User-Agent' => 'Mozilla/5.0 (QR Redirect check)'],
             'sslverify' => (bool) apply_filters('https_local_ssl_verify', false), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core's filter for requests to the site itself.
         ]);
-        delete_transient(Router::CHECK_TRANSIENT);
 
         if (is_wp_error($response)) {
             return ['ok' => false, 'status' => 'error', 'url' => $url, 'message' => sprintf(
