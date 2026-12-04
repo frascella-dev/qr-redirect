@@ -102,12 +102,14 @@ v1; verificato sul WordPress di sviluppo che Concierge le elenca e le esegue.
 
 Da compilare su frascella.dev dopo il deploy: dettaglio in `docs/manual-testing.md`.
 
-- [x] `/QR` e `/qr` portano alla destinazione con gli UTM — verificato sul WordPress di sviluppo
-      (`localhost:8090`), da ripetere su frascella.dev.
+- [x] `/QR` e `/qr` portano alla destinazione con gli UTM — verificato su frascella.dev dopo il
+      deploy (302, `Cache-Control: no-store`, `x-cloudground-cache: MISS`; home, `/en/` e le pagine
+      rispondono come prima).
 - [ ] Scansione del QR del biglietto con iPhone (Fotocamera), Android (Google Lens) e un'app di terze parti.
 - [ ] Link incollato su WhatsApp e Telegram: anteprima generata, apertura tra quelle automatiche
       (riconoscimento verificato con gli User-Agent reali nei test e via curl).
 - [ ] Con Cloudflare e un plugin di cache attivi, il cambio di destinazione è immediato
-      (la Verifica della cache passa sul WordPress di sviluppo, senza cache).
+      (su frascella.dev, dietro la cache di CloudGround, la Verifica della cache passa: quattro
+      controlli verdi).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
