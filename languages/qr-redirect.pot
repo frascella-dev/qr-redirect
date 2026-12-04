@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T10:57:08+00:00\n"
+"POT-Creation-Date: 2026-12-04T11:46:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: qr-redirect\n"
@@ -40,27 +40,27 @@ msgstr ""
 #: includes/Admin/Admin.php:33
 #: build/admin.js:2
 #: build/admin.js:8
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Links"
 msgstr ""
 
 #: includes/Admin/Admin.php:34
 #: build/admin.js:8
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Add link"
 msgstr ""
 
 #: includes/Admin/Admin.php:35
 #: build/admin.js:2
 #: build/admin.js:8
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Statistics"
 msgstr ""
 
 #: includes/Admin/Admin.php:36
 #: includes/Admin/Admin.php:45
 #: build/admin.js:2
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Settings"
 msgstr ""
 
@@ -112,7 +112,7 @@ msgid "The redirect code can be 302, 307 or 301."
 msgstr ""
 
 #: includes/Links/Slug.php:51
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Use lower-case letters, digits and dashes, starting with a letter or a digit (up to 64)."
 msgstr ""
 
@@ -195,46 +195,46 @@ msgid "Create an active link first: the check opens one of them."
 msgstr ""
 
 #. translators: %s: the error.
-#: includes/Rest/Verify.php:57
+#: includes/Rest/Verify.php:55
 #, php-format
 msgid "The site could not reach itself: %s"
 msgstr ""
 
 #. translators: 1: the code received, 2: the code expected.
-#: includes/Rest/Verify.php:75
+#: includes/Rest/Verify.php:73
 #, php-format
 msgid "Answer code %1$d (expected %2$d)"
 msgstr ""
 
-#: includes/Rest/Verify.php:83
+#: includes/Rest/Verify.php:81
 msgid "Location is the link’s destination"
 msgstr ""
 
 #. translators: %s: the Location header received.
-#: includes/Rest/Verify.php:85
+#: includes/Rest/Verify.php:83
 #, php-format
 msgid "Location is not the link’s destination: %s"
 msgstr ""
 
 #. translators: %s: the Cache-Control header received.
-#: includes/Rest/Verify.php:94
+#: includes/Rest/Verify.php:92
 #, php-format
 msgid "Cache-Control: %s"
 msgstr ""
 
-#: includes/Rest/Verify.php:102
+#: includes/Rest/Verify.php:100
 msgid "Answered by WordPress, not from a cache"
 msgstr ""
 
-#: includes/Rest/Verify.php:103
+#: includes/Rest/Verify.php:101
 msgid "Answer served from a cache: add an exclusion for the links (the README explains how, for each caching plugin and Cloudflare)"
 msgstr ""
 
-#: includes/Rest/Verify.php:111
+#: includes/Rest/Verify.php:109
 msgid "The link answers straight from WordPress, without a cache: a new destination applies at once."
 msgstr ""
 
-#: includes/Rest/Verify.php:111
+#: includes/Rest/Verify.php:109
 msgid "Something in front of the link needs attention."
 msgstr ""
 
@@ -337,7 +337,7 @@ msgid "All"
 msgstr ""
 
 #: build/admin.js:8
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Active"
 msgstr ""
 
@@ -394,7 +394,7 @@ msgid "Switch off"
 msgstr ""
 
 #: build/admin.js:8
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Delete"
 msgstr ""
 
@@ -403,7 +403,7 @@ msgid "Select all"
 msgstr ""
 
 #: build/admin.js:8
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Short link"
 msgstr ""
 
@@ -412,7 +412,8 @@ msgid "Code"
 msgstr ""
 
 #: build/admin.js:8
-#: build/admin.js:12
+#: build/admin.js:10
+#: build/admin.js:11
 msgid "Openings"
 msgstr ""
 
@@ -463,7 +464,7 @@ msgid "%s is off: it no longer redirects."
 msgstr ""
 
 #: build/admin.js:8
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "The statistics go with it. A QR code already printed will stop working (or lead to the fallback address, if you set one)."
 msgstr ""
 
@@ -647,458 +648,498 @@ msgstr ""
 msgid "Download PNG (1024 px)"
 msgstr ""
 
+#: build/admin.js:10
+#: build/admin.js:11
+msgid "Unique visitors"
+msgstr ""
+
 #. translators: %s: a day, e.g. "Monday 7 December".
 #: build/admin.js:10
 #, js-format
 msgid "week of %s"
 msgstr ""
 
-#. translators: 1: openings, 2: unique visitors, 3: a day, e.g. "Monday 7 December".
+#. translators: 1: total openings, 2: from (a day), 3: to (a day).
 #: build/admin.js:11
 #, js-format
-msgid "<strong>%1$s</strong> openings · <strong>%2$s</strong> visitors · %3$s"
+msgid "Openings and unique visitors per day, %2$s to %3$s: %1$s openings in total. Use the arrow keys to read each day."
 msgstr ""
 
-#. translators: %s: number of openings.
-#: build/admin.js:12
-#, js-format
-msgid "<strong>%s</strong> opening in the period"
-msgid_plural "<strong>%s</strong> openings in the period"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %s: total openings.
-#: build/admin.js:12
-#, js-format
-msgid "Openings and unique visitors over the period: %s openings in total."
+#: build/admin.js:11
+msgid "Day"
 msgstr ""
 
-#: build/admin.js:12
-msgid "Unique visitors of the day"
+#: build/admin.js:11
+msgid "Week"
 msgstr ""
 
-#: build/admin.js:12
-msgid "Device"
+#: build/admin.js:11
+msgid "Month"
 msgstr ""
 
-#: build/admin.js:12
-msgid "System"
-msgstr ""
-
-#: build/admin.js:12
-msgid "Browser"
-msgstr ""
-
-#: build/admin.js:12
-msgid "Came from"
-msgstr ""
-
-#: build/admin.js:12
-msgid "Country"
-msgstr ""
-
-#: build/admin.js:12
-msgid "Language"
-msgstr ""
-
-#: build/admin.js:12
-msgid "QR (src)"
-msgstr ""
-
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Direct (QR, typed, app)"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Without src"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Unknown"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Other"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Phone"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Tablet"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Computer"
 msgstr ""
 
-#: build/admin.js:12
-msgid "Nothing yet."
+#: build/admin.js:11
+msgid "All the others"
 msgstr ""
 
-#: build/admin.js:12
+#. translators: %d: number of days.
+#: build/admin.js:11
+msgid "the day before"
+msgid_plural "the %d days before"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: "the 30 days before".
+#: build/admin.js:11
+#, js-format
+msgid "None in %s either"
+msgstr ""
+
+#. translators: %s: "the 30 days before".
+#: build/admin.js:11
+#, js-format
+msgid "None in %s"
+msgstr ""
+
+#. translators: 1: a number, 2: "the 30 days before".
+#: build/admin.js:11
+#, js-format
+msgid "%1$s in %2$s"
+msgstr ""
+
+#: build/admin.js:11
 msgid "Cache check"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Opens one of your links as a visitor would and reads the answer: the code, where it leads, and whether a cache answered instead of WordPress. Nothing is counted."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Check"
 msgstr ""
 
 #. translators: %s: slug.
-#: build/admin.js:12
+#: build/admin.js:11
 #, js-format
 msgid "Edit /%s"
 msgstr ""
 
 #. translators: %s: short link address.
-#: build/admin.js:12
+#: build/admin.js:11
 #, js-format
 msgid "Saved. %s sends people to the new destination from now on."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Save changes"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Create link"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Saved"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Address and destination"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Lower-case letters, digits and dashes. /QR and /qr open the same link."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Checking…"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Open it"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Destination"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "A full address starting with https:// or http://."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Change it whenever you like: printed QR codes follow."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Redirect code"
 msgstr ""
 
+#: build/admin.js:11
 #: build/admin.js:12
-#: build/admin.js:13
 msgid "302 — temporary (recommended)"
 msgstr ""
 
+#: build/admin.js:11
 #: build/admin.js:12
-#: build/admin.js:13
 msgid "307 — temporary, keeps the method"
 msgstr ""
 
+#: build/admin.js:11
 #: build/admin.js:12
-#: build/admin.js:13
 msgid "301 — permanent"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Browsers remember a 301: later openings from the same device no longer pass through the site, so they are not counted and a change of destination does not reach them."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Off: the link stops redirecting (or goes to the fallback address of the settings)."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Campaign (UTM)"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Added to the destination when it does not have them already, so your analytics know where people came from."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Forward the link’s own parameters"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "yoursite.com/qr?x=1 adds x=1 to the destination (never replacing one it has). src is kept for the statistics."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Where people land"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Type the destination to see it."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Note"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "For you, never shown to visitors"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "e.g. QR on the business cards, printed December 2026"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Its statistics go too. Printed QR codes stop working: switching it off may be enough."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Delete this link"
 msgstr ""
 
 #. translators: %s: slug.
-#: build/admin.js:12
+#: build/admin.js:11
 #, js-format
 msgid "Delete /%s?"
 msgstr ""
 
+#: build/admin.js:11
+msgid "Came from"
+msgstr ""
+
+#: build/admin.js:11
+msgid "QR (src)"
+msgstr ""
+
+#: build/admin.js:11
+msgid "Device"
+msgstr ""
+
+#: build/admin.js:11
+msgid "System"
+msgstr ""
+
+#: build/admin.js:11
+msgid "Browser"
+msgstr ""
+
+#: build/admin.js:11
+msgid "Country"
+msgstr ""
+
+#: build/admin.js:11
+msgid "Language"
+msgstr ""
+
 #. translators: %s: short link address.
-#: build/admin.js:12
+#: build/admin.js:11
 #, js-format
 msgid "Statistics of %s"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Edit link"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Export CSV"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Period"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "7 days"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "30 days"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "12 months"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Custom"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "From"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "To"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Link"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "All links"
 msgstr ""
 
-#: build/admin.js:12
-msgid "Repeated scans within 30 seconds count once."
-msgstr ""
-
-#: build/admin.js:12
-msgid "Unique visitors"
-msgstr ""
-
-#: build/admin.js:12
-msgid "Counted day by day: the same person on two days is two."
-msgstr ""
-
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Automatic openings left out"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Automatic openings included"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Link previews (WhatsApp, Telegram…), search engines, prefetches, scripts."
 msgstr ""
 
-#: build/admin.js:12
-msgid "Day by day"
+#: build/admin.js:11
+msgid "Repeated scans merged"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
+msgid "The same person on the same link within 30 seconds counts once."
+msgstr ""
+
+#: build/admin.js:11
+msgid "Openings and unique visitors"
+msgstr ""
+
+#: build/admin.js:11
+msgid "Per week. Unique visitors are counted day by day and added up: the same person on two days is two."
+msgstr ""
+
+#: build/admin.js:11
+msgid "Per day. Unique visitors are counted day by day: the same person on two days is two."
+msgstr ""
+
+#: build/admin.js:11
+msgid "Show chart"
+msgstr ""
+
+#: build/admin.js:11
+msgid "Show table"
+msgstr ""
+
+#: build/admin.js:11
 msgid "No openings in this period"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Scan the QR code or open the link: the opening shows up here at once."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
+msgid "Nothing yet."
+msgstr ""
+
+#: build/admin.js:11
 msgid "Settings saved."
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Without the prefix, these links share an address with something on the site, and answer first:"
 msgstr ""
 
+#: build/admin.js:11
 #: build/admin.js:12
-#: build/admin.js:13
 msgid "Statistics and privacy"
 msgstr ""
 
+#: build/admin.js:11
 #: build/admin.js:12
-#: build/admin.js:13
 msgid "Webhook"
 msgstr ""
 
+#: build/admin.js:11
 #: build/admin.js:12
-#: build/admin.js:13
 msgid "Data"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Settings sections"
 msgstr ""
 
-#: build/admin.js:12
+#: build/admin.js:11
 msgid "Prefix"
 msgstr ""
 
 #. translators: %s: an example link address.
-#: build/admin.js:13
+#: build/admin.js:12
 #, js-format
 msgid "Empty: links live at the top of the site, beside the pages. With a prefix (e.g. go) they live under it, and can never cover a page. Example: %s"
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "(none)"
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "QR codes already printed keep the old address: changing the prefix breaks them."
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Redirect code for new links"
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Recognise links with the language prefix too"
 msgstr ""
 
 #. translators: %s: language codes, e.g. "it, en".
-#: build/admin.js:13
+#: build/admin.js:12
 #, js-format
 msgid "With Polylang: /en/qr opens the same link as /qr (languages: %s)."
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Only with Polylang active."
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Fallback address"
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Where a switched-off link sends people (and, with a prefix, an unknown one). Empty: the site’s normal “page not found”."
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "No cookies, no IP stored: the plugin needs no cookie banner. See the suggested text in Settings → Privacy."
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Leave automatic openings out of the statistics"
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Link previews, search engines, prefetches and scripts are still recorded, and counted apart."
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Keep openings for"
 msgstr ""
 
 #. translators: %d: months.
-#: build/admin.js:13
+#: build/admin.js:12
 #, js-format
 msgid "%d months"
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Header with the visitor’s IP, behind a proxy"
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Only if the site is behind Cloudflare or another proxy: e.g. CF-Connecting-IP. Empty: the connection’s address (REMOTE_ADDR). Anyone can send a header, so name one only if the proxy always sets it. The IP is never stored."
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Header with the country"
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Two letters set by the proxy (Cloudflare: CF-IPCountry). Empty: no country."
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "After every counted opening, a POST with its anonymous data (JSON) to another service, e.g. your analytics. Without waiting for an answer, and without retries."
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Address"
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Secret"
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Signs each request: X-QR-Redirect-Signature: sha256=HMAC of the body with this secret."
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Delete links and statistics when the plugin is deleted"
 msgstr ""
 
-#: build/admin.js:13
+#: build/admin.js:12
 msgid "Off: deleting the plugin keeps them, so printed QR codes work again after a reinstall."
 msgstr ""
 
 #. translators: %s: version.
-#: build/admin.js:13
+#: build/admin.js:12
 #, js-format
 msgid "QR Redirect %s"
 msgstr ""

@@ -106,9 +106,27 @@ final class Stats
         }
         // phpcs:enable
 
+        // The same number of days just before, for the comparison under the totals.
+        $before = self::period(
+            (new DateTimeImmutable($period['from']))->modify('-' . $period['days'] . ' days')->format('Y-m-d'),
+            (new DateTimeImmutable($period['from']))->modify('-1 day')->format('Y-m-d')
+        );
+        $previous = null;
+        if (is_array($before)) {
+            $points = self::series($before, $link_id)['points'];
+            $previous = [
+                'from' => $before['from'],
+                'to' => $before['to'],
+                'hits' => array_sum(array_column($points, 'hits')),
+                'visitors' => array_sum(array_column($points, 'visitors')),
+            ];
+        }
+
         return [
             'from' => $period['from'],
             'to' => $period['to'],
+            'days' => $period['days'],
+            'previous' => $previous,
             'group' => $series['group'],
             'totals' => [
                 'hits' => (int) ($totals['hits'] ?? 0),

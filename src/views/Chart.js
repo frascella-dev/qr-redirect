@@ -1,30 +1,53 @@
 /**
- * Openings per day as bars, unique visitors of each day as a line, the values on hover (or
- * keyboard focus). Agenda's chart, with the second series added. Hand-written SVG: one
- * chart does not justify a library.
+ * Openings and unique visitors over time: two lines on one axis (both are counts), drawn
+ * at the card's real width so text never scales, with a crosshair that snaps to the
+ * nearest day and one tooltip for both series. Keyboard: focus the chart, arrows move.
+ * Hand-written SVG, as Agenda's chart: one chart does not justify a library.
  */
-import { createInterpolateElement, useState } from '@wordpress/element';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import {
+	useEffect,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from '@wordpress/element';
+import { __, sprintf } from '@wordpress/i18n';
 
 import { dayLabel, formatNumber } from '../api';
 
-const W = 1100;
-const H = 240;
-const PAD = { top: 16, right: 8, bottom: 28, left: 36 };
+const H = 220;
+const PAD = { top: 12, right: 16, bottom: 28, left: 40 };
 
-/** A "round" axis maximum: twice a step of 1, 2 or 5. */
-function niceMax( max ) {
-	if ( max <= 4 ) {
-		return 4;
+/** Series, in a fixed order: the colour follows the series, never its rank. */
+export const series = () => [
+	{
+		key: 'hits',
+		label: __( 'Openings', 'qr-redirect' ),
+		className: 'is-hits',
+	},
+	{
+		key: 'visitors',
+		label: __( 'Unique visitors', 'qr-redirect' ),
+		className: 'is-visitors',
+	},
+];
+
+/** A clean axis top and its ticks: 0 and three steps of 1, 2, 2.5 or 5 × 10ⁿ. */
+function axis( max ) {
+	if ( max <= 3 ) {
+		return { top: 3, ticks: [ 0, 1, 2, 3 ] };
 	}
-	const half = max / 2;
-	const pow = Math.pow( 10, Math.floor( Math.log10( half ) ) );
-	const n = half / pow;
-	return ( n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10 ) * pow * 2;
+	const raw = max / 3;
+	const pow = Math.pow( 10, Math.floor( Math.log10( raw ) ) );
+	const step =
+		[ 1, 2, 2.5, 5, 10 ]
+			.map( ( m ) => m * pow )
+			.find( ( s ) => s >= raw && Number.isInteger( s ) ) ||
+		Math.ceil( raw );
+	return { top: step * 3, ticks: [ 0, step, step * 2, step * 3 ] };
 }
 
-/** How a point of the series is named: a day, the week starting on it, a month. */
-function pointLabel( iso, group, long ) {
+/** A point of the series named: a day, the week starting on it, a month. */
+export function pointLabel( iso, group, long ) {
 	if ( group === 'month' ) {
 		return dayLabel( iso, {
 			month: long ? 'long' : 'short',
@@ -45,147 +68,262 @@ function pointLabel( iso, group, long ) {
 		: dayLabel( iso, { day: 'numeric', month: 'short' } );
 }
 
+function useWidth( ref ) {
+	const [ width, setWidth ] = useState( 0 );
+	useLayoutEffect( () => {
+		const node = ref.current;
+		if ( ! node ) {
+			return;
+		}
+		setWidth( node.clientWidth );
+		const observer = new window.ResizeObserver( ( entries ) =>
+			setWidth( Math.floor( entries[ 0 ].contentRect.width ) )
+		);
+		observer.observe( node );
+		return () => observer.disconnect();
+	}, [ ref ] );
+	return width;
+}
+
 export default function Chart( { data, group = 'day' } ) {
-	const [ hover, setHover ] = useState( null );
-	const max = niceMax( Math.max( 0, ...data.map( ( d ) => d.hits ) ) );
-	const innerW = W - PAD.left - PAD.right;
+	const box = useRef();
+	const width = useWidth( box );
+	const [ active, setActive ] = useState( null );
+	useEffect( () => setActive( null ), [ data ] );
+
+	const n = data.length;
+	const innerW = Math.max( 0, width - PAD.left - PAD.right );
 	const innerH = H - PAD.top - PAD.bottom;
-	const slot = innerW / Math.max( 1, data.length );
-	const barW = Math.max( 1, Math.min( 28, slot * 0.66 ) );
-	const y = ( v ) => PAD.top + innerH - ( v / max ) * innerH;
-	const ticks = [ 0, max / 2, max ];
-	const total = data.reduce( ( s, d ) => s + d.hits, 0 );
-	const active = hover !== null ? data[ hover ] : null;
-	const every = Math.max( 1, Math.ceil( data.length / 8 ) );
-	const line = data
-		.map(
-			( d, i ) =>
-				`${ i === 0 ? 'M' : 'L' }${ (
-					PAD.left +
-					i * slot +
-					slot / 2
-				).toFixed( 1 ) } ${ y( d.visitors ).toFixed( 1 ) }`
-		)
-		.join( '' );
+	const { top, ticks } = axis(
+		Math.max( 0, ...data.map( ( d ) => Math.max( d.hits, d.visitors ) ) )
+	);
+	const x = ( i ) =>
+		PAD.left + ( n <= 1 ? innerW / 2 : ( i / ( n - 1 ) ) * innerW );
+	const y = ( v ) => PAD.top + innerH - ( v / top ) * innerH;
+	const path = ( key ) =>
+		data
+			.map(
+				( d, i ) =>
+					`${ i === 0 ? 'M' : 'L' }${ x( i ).toFixed( 1 ) } ${ y(
+						d[ key ]
+					).toFixed( 1 ) }`
+			)
+			.join( '' );
+	const area =
+		n > 1
+			? `${ path( 'hits' ) }L${ x( n - 1 ).toFixed( 1 ) } ${ y(
+					0
+			  ) }L${ x( 0 ).toFixed( 1 ) } ${ y( 0 ) }Z`
+			: '';
+
+	// About one x label per 90 px, always the first and the last.
+	const every = Math.max(
+		1,
+		Math.ceil( n / Math.max( 2, Math.floor( innerW / 90 ) ) )
+	);
+	const xTicks = data
+		.map( ( d, i ) => i )
+		.filter(
+			( i ) =>
+				i === n - 1 || ( i % every === 0 && n - 1 - i >= every * 0.6 )
+		);
+
+	const pick = ( clientX ) => {
+		const rect = box.current.getBoundingClientRect();
+		const rel = clientX - rect.left - PAD.left;
+		setActive(
+			Math.max(
+				0,
+				Math.min(
+					n - 1,
+					Math.round( n <= 1 ? 0 : ( rel / innerW ) * ( n - 1 ) )
+				)
+			)
+		);
+	};
+	const onKey = ( e ) => {
+		const moves = { ArrowLeft: -1, ArrowRight: 1, Home: -n, End: n };
+		if ( moves[ e.key ] !== undefined ) {
+			e.preventDefault();
+			setActive( ( a ) =>
+				Math.max(
+					0,
+					Math.min( n - 1, ( a ?? n - 1 ) + moves[ e.key ] )
+				)
+			);
+		}
+	};
+
+	const point = active !== null ? data[ active ] : null;
+	// Visitors first, so the openings (the main series) stay on top where the lines meet.
+	const drawOrder = [ ...series() ].reverse();
+	const tipLeft = point
+		? Math.min( Math.max( x( active ), 90 ), width - 90 )
+		: 0;
+	const anchor = ( i ) => {
+		if ( n > 1 && i === 0 ) {
+			return 'start';
+		}
+		return n > 1 && i === n - 1 ? 'end' : 'middle';
+	};
 
 	return (
-		<div className="qr-redirect-chart">
-			<div className="qr-redirect-chart__readout" aria-live="polite">
-				{ active
-					? createInterpolateElement(
-							sprintf(
-								/* translators: 1: openings, 2: unique visitors, 3: a day, e.g. "Monday 7 December". */
-								__(
-									'<strong>%1$s</strong> openings · <strong>%2$s</strong> visitors · %3$s',
-									'qr-redirect'
-								),
-								formatNumber( active.hits ),
-								formatNumber( active.visitors ),
-								pointLabel( active.day, group, true )
-							),
-							{ strong: <strong /> }
-					  )
-					: createInterpolateElement(
-							sprintf(
-								/* translators: %s: number of openings. */
-								_n(
-									'<strong>%s</strong> opening in the period',
-									'<strong>%s</strong> openings in the period',
-									total,
-									'qr-redirect'
-								),
-								formatNumber( total )
-							),
-							{ strong: <strong /> }
-					  ) }
-			</div>
-			<svg
-				viewBox={ `0 0 ${ W } ${ H }` }
-				role="img"
-				aria-label={ sprintf(
-					/* translators: %s: total openings. */ __(
-						'Openings and unique visitors over the period: %s openings in total.',
-						'qr-redirect'
-					),
-					formatNumber( total )
-				) }
-				onMouseLeave={ () => setHover( null ) }
-			>
-				{ ticks.map( ( t ) => (
-					<g key={ t }>
-						<line
-							className="qr-redirect-chart__grid"
-							x1={ PAD.left }
-							x2={ W - PAD.right }
-							y1={ y( t ) }
-							y2={ y( t ) }
-						/>
-						<text
-							className="qr-redirect-chart__tick"
-							x={ PAD.left - 8 }
-							y={ y( t ) }
-							dy="0.32em"
-							textAnchor="end"
-						>
-							{ formatNumber( t ) }
-						</text>
-					</g>
-				) ) }
-				{ data.map( ( d, i ) => {
-					const x = PAD.left + i * slot + ( slot - barW ) / 2;
-					const h = Math.max(
-						d.hits > 0 ? 3 : 0,
-						y( 0 ) - y( d.hits )
-					);
-					return (
-						<g key={ d.day }>
-							<rect
-								className="qr-redirect-chart__hit"
-								x={ PAD.left + i * slot }
-								y={ PAD.top }
-								width={ slot }
-								height={ innerH }
-								onMouseEnter={ () => setHover( i ) }
-							/>
-							<rect
+		<div className="qr-redirect-chart" ref={ box }>
+			{ width > 0 && (
+				<svg
+					width={ width }
+					height={ H }
+					role="img"
+					tabIndex={ 0 }
+					aria-label={ sprintf(
+						/* translators: 1: total openings, 2: from (a day), 3: to (a day). */
+						__(
+							'Openings and unique visitors per day, %2$s to %3$s: %1$s openings in total. Use the arrow keys to read each day.',
+							'qr-redirect'
+						),
+						formatNumber(
+							data.reduce( ( s, d ) => s + d.hits, 0 )
+						),
+						n ? pointLabel( data[ 0 ].day, group, true ) : '',
+						n ? pointLabel( data[ n - 1 ].day, group, true ) : ''
+					) }
+					onPointerMove={ ( e ) => pick( e.clientX ) }
+					onPointerLeave={ () => setActive( null ) }
+					onKeyDown={ onKey }
+					onBlur={ () => setActive( null ) }
+				>
+					{ ticks.map( ( t ) => (
+						<g key={ t }>
+							<line
 								className={
-									'qr-redirect-chart__bar' +
-									( hover === i ? ' is-active' : '' ) +
-									( d.hits === 0 ? ' is-zero' : '' )
+									'qr-redirect-chart__grid' +
+									( t === 0 ? ' is-base' : '' )
 								}
-								x={ x }
-								y={ d.hits > 0 ? y( 0 ) - h : y( 0 ) - 2 }
-								width={ barW }
-								height={ d.hits > 0 ? h : 2 }
-								rx={ Math.min( 3, barW / 2 ) }
+								x1={ PAD.left }
+								x2={ width - PAD.right }
+								y1={ y( t ) }
+								y2={ y( t ) }
 							/>
-							{ ( i % every === 0 || i === data.length - 1 ) &&
-								( i === data.length - 1 ||
-									data.length - 1 - i >= every / 2 ) && (
-									<text
-										className="qr-redirect-chart__tick"
-										x={ PAD.left + i * slot + slot / 2 }
-										y={ H - 8 }
-										textAnchor="middle"
-									>
-										{ pointLabel( d.day, group, false ) }
-									</text>
-								) }
+							<text
+								className="qr-redirect-chart__tick"
+								x={ PAD.left - 10 }
+								y={ y( t ) }
+								dy="0.32em"
+								textAnchor="end"
+							>
+								{ formatNumber( t ) }
+							</text>
 						</g>
-					);
-				} ) }
-				{ data.length > 1 && (
-					<path className="qr-redirect-chart__line" d={ line } />
-				) }
-			</svg>
-			<div className="qr-redirect-chart__legend">
-				<span className="is-hits">
-					{ __( 'Openings', 'qr-redirect' ) }
-				</span>
-				<span className="is-visitors">
-					{ __( 'Unique visitors of the day', 'qr-redirect' ) }
-				</span>
-			</div>
+					) ) }
+					{ xTicks.map( ( i ) => (
+						<text
+							key={ i }
+							className="qr-redirect-chart__tick"
+							x={ x( i ) }
+							y={ H - 8 }
+							textAnchor={ anchor( i ) }
+						>
+							{ pointLabel( data[ i ].day, group, false ) }
+						</text>
+					) ) }
+					{ area && (
+						<path className="qr-redirect-chart__area" d={ area } />
+					) }
+					{ drawOrder.map( ( s ) => (
+						<path
+							key={ s.key }
+							className={ `qr-redirect-chart__line ${ s.className }` }
+							d={ path( s.key ) }
+						/>
+					) ) }
+					{ point && (
+						<line
+							className="qr-redirect-chart__cross"
+							x1={ x( active ) }
+							x2={ x( active ) }
+							y1={ PAD.top }
+							y2={ y( 0 ) }
+						/>
+					) }
+					{ n > 0 &&
+						drawOrder.map( ( s ) => {
+							// The hovered day, or (at rest) the last one: where the eye ends.
+							const i = point ? active : n - 1;
+							return (
+								<circle
+									key={ s.key }
+									className={ `qr-redirect-chart__dot ${ s.className }` }
+									cx={ x( i ) }
+									cy={ y( data[ i ][ s.key ] ) }
+									r={ 4 }
+								/>
+							);
+						} ) }
+				</svg>
+			) }
+			{ point && (
+				<div
+					className="qr-redirect-chart__tip"
+					style={ { left: tipLeft } }
+					aria-live="polite"
+				>
+					<div className="qr-redirect-chart__tip-title">
+						{ pointLabel( point.day, group, true ) }
+					</div>
+					{ series().map( ( s ) => (
+						<div
+							key={ s.key }
+							className="qr-redirect-chart__tip-row"
+						>
+							<span
+								className={ `qr-redirect-chart__key ${ s.className }` }
+								aria-hidden="true"
+							/>
+							<strong>{ formatNumber( point[ s.key ] ) }</strong>
+							<span>{ s.label }</span>
+						</div>
+					) ) }
+				</div>
+			) }
+		</div>
+	);
+}
+
+/** The same numbers as a table: what the chart shows, without hovering. */
+export function ChartTable( { data, group } ) {
+	const first =
+		{
+			day: __( 'Day', 'qr-redirect' ),
+			week: __( 'Week', 'qr-redirect' ),
+			month: __( 'Month', 'qr-redirect' ),
+		}[ group ] || __( 'Day', 'qr-redirect' );
+	return (
+		<div className="qr-redirect-chart-table">
+			<table className="qr-redirect-table">
+				<thead>
+					<tr>
+						<th>{ first }</th>
+						{ series().map( ( s ) => (
+							<th key={ s.key } className="is-number">
+								{ s.label }
+							</th>
+						) ) }
+					</tr>
+				</thead>
+				<tbody>
+					{ [ ...data ].reverse().map( ( d ) => (
+						<tr key={ d.day }>
+							<td>{ pointLabel( d.day, group, true ) }</td>
+							<td className="is-number">
+								{ formatNumber( d.hits ) }
+							</td>
+							<td className="is-number">
+								{ formatNumber( d.visitors ) }
+							</td>
+						</tr>
+					) ) }
+				</tbody>
+			</table>
 		</div>
 	);
 }

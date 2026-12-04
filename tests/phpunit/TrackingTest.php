@@ -216,6 +216,8 @@ final class TrackingTest extends TestCase
         $this->assertSame([['value' => 'card', 'hits' => 1]], $report['breakdowns']['src']);
         $this->assertCount(30, $report['series']);
         $this->assertSame(1, end($report['series'])['hits']);
+        $this->assertSame(['hits' => 0, 'visitors' => 0], array_intersect_key($report['previous'], ['hits' => 1, 'visitors' => 1]));
+        $this->assertSame(30, $report['days']);
 
         $this->settings(['exclude_bots' => false]);
         $this->assertSame(2, Stats::report(null)['totals']['hits']);

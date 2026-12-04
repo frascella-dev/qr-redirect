@@ -15,7 +15,11 @@ The first version.
   30 seconds count once; past 60 a minute from one visitor nothing is written; HEAD is answered
   and not recorded. Openings older than 13 months (configurable) are deleted every day.
 - **Statistics** per link and for all links over 7 days, 30 days, 12 months or a custom period:
-  openings and unique visitors per day, breakdowns, top links, CSV export without the hash.
+  four totals (openings and visitors against the period before, automatic openings, merged
+  repeats), a line chart of openings and unique visitors on one axis (per day, per week past
+  three months) with a crosshair, a tooltip and a table view, then ranked bars for links,
+  referrers, QR (`src`), devices, systems, browsers, countries and languages. CSV export
+  without the hash.
 - **The QR code**: clean vector SVG (squares merged into one path, or dots; square or rounded
   corners), 1024 px PNG, L/M/Q/H error correction, the address in upper case for the smaller
   alphanumeric mode, `?src=`, colours, inversion, transparent background, margin, contrast and
