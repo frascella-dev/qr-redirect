@@ -24,6 +24,11 @@ fi
 
 rm -rf dist && mkdir -p dist/qr-redirect
 rsync -a --exclude-from=.distignore ./ dist/qr-redirect/
+# What the plugin cannot run without: refuse a zip that lacks it.
+for required in qr-redirect.php includes/Plugin.php build/admin.js \
+    lib/chillerlan/php-qrcode/src/QRCode.php lib/chillerlan/php-settings-container/src/SettingsContainerAbstract.php; do
+    [ -f "dist/qr-redirect/$required" ] || { echo "The zip would lack $required: check .distignore" >&2; exit 1; }
+done
 (cd dist && zip -qr "qr-redirect-$version.zip" qr-redirect)
 rm -rf dist/qr-redirect
 echo "dist/qr-redirect-$version.zip"
