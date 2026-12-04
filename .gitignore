@@ -7,3 +7,6 @@ build/
 *.log
 *.po~
 .phpunit.result.cache
+# Strauss also writes a Composer autoloader the plugin does not use (its own loads lib/chillerlan).
+lib/composer/
+lib/autoload.php
