@@ -1,0 +1,57 @@
+{
+    "name": "frascella-dev/qr-redirect",
+    "description": "Short links with a redirect and an anonymous count of every opening, and the QR code to print them.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3",
+        "chillerlan/php-qrcode": "^5.0"
+    },
+    "require-dev": {
+        "brianhenryie/strauss": "^0.22",
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "phpstan/phpstan": "^2.1",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "php-stubs/wp-cli-stubs": "^2.11",
+        "phpunit/phpunit": "^9.6",
+        "yoast/phpunit-polyfills": "^4.0",
+        "wp-phpunit/wp-phpunit": ">=6.6 <8",
+        "khanamiryan/qrcode-detector-decoder": "^2.0"
+    },
+    "extra": {
+        "strauss": {
+            "target_directory": "lib",
+            "namespace_prefix": "QrRedirect\\Vendor\\",
+            "classmap_prefix": "QrRedirect_Vendor_",
+            "constant_prefix": "QR_REDIRECT_VENDOR_",
+            "packages": [
+                "chillerlan/php-qrcode"
+            ],
+            "exclude_from_copy": {
+                "file_patterns": [
+                    "/examples/",
+                    "/docs/",
+                    "/\\.github/"
+                ]
+            },
+            "delete_vendor_packages": false
+        }
+    },
+    "scripts": {
+        "prefix": "strauss",
+        "post-install-cmd": ["@prefix"],
+        "post-update-cmd": ["@prefix"],
+        "lint": "phpcs",
+        "analyse": "phpstan analyse --memory-limit=1G"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

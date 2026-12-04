@@ -1,0 +1,1107 @@
+# Italian translation of QR Redirect.
+# Copyright (C) 2026 Emanuele Frascella
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: QR Redirect 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/frascella-dev/qr-redirect/issues\n"
+"Last-Translator: Emanuele Frascella\n"
+"Language-Team: Italian\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"POT-Creation-Date: 2026-12-04T10:54:41+00:00\n"
+"PO-Revision-Date: 2026-12-04 12:00+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: qr-redirect\n"
+
+#. Plugin Name of the plugin
+#: qr-redirect.php
+#: includes/Admin/Admin.php:71
+#: includes/Install/Installer.php:35
+#: includes/Privacy.php:38
+msgid "QR Redirect"
+msgstr "QR Redirect"
+
+#. Plugin URI of the plugin
+#: qr-redirect.php
+msgid "https://github.com/frascella-dev/qr-redirect"
+msgstr "https://github.com/frascella-dev/qr-redirect"
+
+#. Description of the plugin
+#: qr-redirect.php
+msgid "Short links on your own domain (yoursite.com/qr) that count every opening anonymously and send people where you choose, changeable at any time. With the QR code to print them."
+msgstr "Link brevi sul tuo dominio (iltuosito.it/qr) che contano ogni apertura in modo anonimo e portano le persone dove scegli tu, con una destinazione modificabile in qualsiasi momento. Con il codice QR per stamparli."
+
+#. Author of the plugin
+#: qr-redirect.php
+msgid "Emanuele Frascella"
+msgstr "Emanuele Frascella"
+
+#: includes/Admin/Admin.php:33
+#: build/admin.js:2
+#: build/admin.js:8
+#: build/admin.js:12
+msgid "Links"
+msgstr "Link"
+
+#: includes/Admin/Admin.php:34
+#: build/admin.js:8
+#: build/admin.js:12
+msgid "Add link"
+msgstr "Aggiungi link"
+
+#: includes/Admin/Admin.php:35
+#: build/admin.js:2
+#: build/admin.js:8
+#: build/admin.js:12
+msgid "Statistics"
+msgstr "Statistiche"
+
+#: includes/Admin/Admin.php:36
+#: includes/Admin/Admin.php:45
+#: build/admin.js:2
+#: build/admin.js:12
+msgid "Settings"
+msgstr "Impostazioni"
+
+#. translators: %s: the short link's address.
+#: includes/Admin/Conflicts.php:38
+#, php-format
+msgid "A short link of QR Redirect uses the same address, %s: the link answers first and this page cannot be reached there. Change this page’s slug, or the link’s."
+msgstr "Un link breve di QR Redirect usa lo stesso indirizzo, %s: il link risponde per primo e questa pagina non è raggiungibile lì. Cambia lo slug di questa pagina o quello del link."
+
+#: includes/Install/Installer.php:34
+msgid "QR Redirect works on single sites only: activate it on each site from that site’s Plugins screen, not for the whole network."
+msgstr "QR Redirect funziona solo su siti singoli: attivalo su ogni sito dalla schermata Plugin di quel sito, non per tutta la rete."
+
+#: includes/Integrations/Abilities.php:33
+msgid "Short links"
+msgstr "Link brevi"
+
+#: includes/Integrations/Abilities.php:34
+msgid "Short links with a changeable destination and anonymous counts."
+msgstr "Link brevi con una destinazione modificabile e conteggi anonimi."
+
+#: includes/Integrations/Abilities.php:53
+msgid "Create a short link"
+msgstr "Crea un link breve"
+
+#: includes/Integrations/Abilities.php:79
+msgid "Change a short link’s destination"
+msgstr "Cambia la destinazione di un link breve"
+
+#: includes/Integrations/Abilities.php:105
+msgid "Read short link statistics"
+msgstr "Leggi le statistiche di un link breve"
+
+#: includes/Links/Links.php:194
+msgid "The link could not be saved."
+msgstr "Non è stato possibile salvare il link."
+
+#: includes/Links/Links.php:215
+#: includes/Rest/Api.php:387
+msgid "This link does not exist."
+msgstr "Questo link non esiste."
+
+#: includes/Links/Links.php:277
+msgid "The destination has to be a full address starting with https:// or http://."
+msgstr "La destinazione deve essere un indirizzo completo che inizia con https:// o http://."
+
+#: includes/Links/Links.php:285
+msgid "The redirect code can be 302, 307 or 301."
+msgstr "Il codice di redirect può essere 302, 307 o 301."
+
+#: includes/Links/Slug.php:51
+#: build/admin.js:12
+msgid "Use lower-case letters, digits and dashes, starting with a letter or a digit (up to 64)."
+msgstr "Usa lettere minuscole, cifre e trattini, iniziando con una lettera o una cifra (fino a 64)."
+
+#: includes/Links/Slug.php:55
+msgid "Another short link already uses this address."
+msgstr "Un altro link breve usa già questo indirizzo."
+
+#: includes/Links/Slug.php:67
+msgid "WordPress uses this address for itself."
+msgstr "WordPress usa questo indirizzo per sé."
+
+#: includes/Links/Slug.php:70
+msgid "This is a language code of the site (/it/, /en/…)."
+msgstr "Questo è un codice lingua del sito (/it/, /en/…)."
+
+#. translators: 1: content type, e.g. "Page", 2: its title.
+#. translators: 1: taxonomy, e.g. "Category", 2: the term's name.
+#: includes/Links/Slug.php:76
+#: includes/Links/Slug.php:85
+#, php-format
+msgid "The %1$s “%2$s” already has this address."
+msgstr "Questo indirizzo è già usato da “%2$s” (%1$s)."
+
+#. translators: 1: the prefix, 2: why it cannot be used.
+#: includes/Links/Slug.php:104
+#, php-format
+msgid "The prefix /%1$s/ cannot be used: %2$s"
+msgstr "Il prefisso /%1$s/ non può essere usato: %2$s"
+
+#. translators: %s: the prefix.
+#: includes/Links/Slug.php:113
+#, php-format
+msgid "The prefix /%s/ is a short link already."
+msgstr "Il prefisso /%s/ è già un link breve."
+
+#: includes/Privacy.php:26
+msgid "This site uses short links (for example the ones in our QR codes) that send you on to another page. When you open one, we record that it was opened, without cookies and without storing your IP address."
+msgstr "Questo sito usa link brevi (per esempio quelli dei nostri codici QR) che ti portano su un’altra pagina. Quando ne apri uno, registriamo che è stato aperto, senza cookie e senza salvare il tuo indirizzo IP."
+
+#: includes/Privacy.php:27
+msgid "What we record: the date and time, the kind of device, operating system and browser (families only, no versions), the site you came from (its domain only), the first language your browser asks for and, when our hosting provider supplies it, the country. To count each visitor once per day, your IP address is shortened and combined with your browser’s identifier into a code that cannot be reversed; the key for that code changes every day and the old one is deleted, so visits on different days cannot be connected."
+msgstr "Cosa registriamo: data e ora, il tipo di dispositivo, il sistema operativo e il browser (solo le famiglie, senza versioni), il sito da cui arrivi (solo il dominio), la prima lingua richiesta dal tuo browser e, quando il nostro hosting la fornisce, il paese. Per contare ogni visitatore una sola volta al giorno, il tuo indirizzo IP viene accorciato e combinato con l’identificativo del tuo browser in un codice che non si può invertire; la chiave di quel codice cambia ogni giorno e quella vecchia viene eliminata, quindi le visite di giorni diversi non possono essere collegate."
+
+#. translators: %d: number of months.
+#: includes/Privacy.php:30
+#, php-format
+msgid "These records do not identify you and are deleted automatically after %d month."
+msgid_plural "These records do not identify you and are deleted automatically after %d months."
+msgstr[0] "Questi dati non ti identificano e vengono eliminati automaticamente dopo %d mese."
+msgstr[1] "Questi dati non ti identificano e vengono eliminati automaticamente dopo %d mesi."
+
+#: includes/Privacy.php:34
+msgid "Suggested text for the section about statistics. QR Redirect stores no personal data: there is nothing to export or erase on request."
+msgstr "Testo suggerito per la sezione sulle statistiche. QR Redirect non conserva dati personali: non c’è nulla da esportare o cancellare su richiesta."
+
+#: includes/Qr/Png.php:25
+msgid "PNG needs the GD extension of PHP, which this server does not have. Download the SVG instead."
+msgstr "Il PNG richiede l’estensione GD di PHP, che questo server non ha. Scarica invece l’SVG."
+
+#: includes/Rest/Api.php:288
+msgid "The export could not be prepared."
+msgstr "Non è stato possibile preparare l’esportazione."
+
+#: includes/Rest/Api.php:358
+msgid "The fallback address"
+msgstr "L’indirizzo di ripiego"
+
+#: includes/Rest/Api.php:358
+msgid "The webhook address"
+msgstr "L’indirizzo del webhook"
+
+#. translators: %s: which setting, e.g. "The fallback address".
+#: includes/Rest/Api.php:362
+#, php-format
+msgid "%s has to be a full address starting with https:// or http://."
+msgstr "%s deve essere un indirizzo completo che inizia con https:// o http://."
+
+#: includes/Rest/Verify.php:38
+msgid "Create an active link first: the check opens one of them."
+msgstr "Crea prima un link attivo: il controllo ne apre uno."
+
+#. translators: %s: the error.
+#: includes/Rest/Verify.php:57
+#, php-format
+msgid "The site could not reach itself: %s"
+msgstr "Il sito non è riuscito a raggiungere se stesso: %s"
+
+#. translators: 1: the code received, 2: the code expected.
+#: includes/Rest/Verify.php:75
+#, php-format
+msgid "Answer code %1$d (expected %2$d)"
+msgstr "Codice di risposta %1$d (atteso %2$d)"
+
+#: includes/Rest/Verify.php:83
+msgid "Location is the link’s destination"
+msgstr "Location è la destinazione del link"
+
+#. translators: %s: the Location header received.
+#: includes/Rest/Verify.php:85
+#, php-format
+msgid "Location is not the link’s destination: %s"
+msgstr "Location non è la destinazione del link: %s"
+
+#. translators: %s: the Cache-Control header received.
+#: includes/Rest/Verify.php:94
+#, php-format
+msgid "Cache-Control: %s"
+msgstr "Cache-Control: %s"
+
+#: includes/Rest/Verify.php:102
+msgid "Answered by WordPress, not from a cache"
+msgstr "Risposta data da WordPress, non da una cache"
+
+#: includes/Rest/Verify.php:103
+msgid "Answer served from a cache: add an exclusion for the links (the README explains how, for each caching plugin and Cloudflare)"
+msgstr "Risposta servita da una cache: aggiungi un’esclusione per i link (il README, in «Se usi una cache», spiega come per ogni plugin di cache e per Cloudflare)"
+
+#: includes/Rest/Verify.php:111
+msgid "The link answers straight from WordPress, without a cache: a new destination applies at once."
+msgstr "Il link risponde direttamente da WordPress, senza cache: una nuova destinazione vale subito."
+
+#: includes/Rest/Verify.php:111
+msgid "Something in front of the link needs attention."
+msgstr "Qualcosa davanti al link richiede attenzione."
+
+#: includes/Tracking/Stats.php:36
+msgid "The period is not valid: use from and to as YYYY-MM-DD, from not after to."
+msgstr "Il periodo non è valido: usa from e to nel formato YYYY-MM-DD, con from non dopo to."
+
+#: includes/Tracking/Stats.php:40
+msgid "The period can be ten years at most."
+msgstr "Il periodo può essere di dieci anni al massimo."
+
+#: build/admin.js:1
+msgid "Something went wrong. Please try again."
+msgstr "Qualcosa è andato storto. Riprova."
+
+#: build/admin.js:1
+msgid "Cancel"
+msgstr "Annulla"
+
+#. translators: %s: site name.
+#: build/admin.js:2
+#, js-format
+msgid "QR Redirect · %s"
+msgstr "QR Redirect · %s"
+
+#: build/admin.js:2
+msgid "QR Redirect sections"
+msgstr "Sezioni di QR Redirect"
+
+#: build/admin.js:2
+msgid "Loading…"
+msgstr "Caricamento…"
+
+#: build/admin.js:2
+msgid "Copied"
+msgstr "Copiato"
+
+#: build/admin.js:2
+msgid "Copy"
+msgstr "Copia"
+
+#. translators: 1: page, 2: pages.
+#: build/admin.js:2
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr "Pagina %1$d di %2$d"
+
+#: build/admin.js:2
+msgid "Previous"
+msgstr "Precedente"
+
+#: build/admin.js:2
+msgid "Next"
+msgstr "Successiva"
+
+#. translators: %d: number of links.
+#: build/admin.js:4
+#, js-format
+msgid "%d link activated."
+msgid_plural "%d links activated."
+msgstr[0] "%d link attivato."
+msgstr[1] "%d link attivati."
+
+#. translators: %d: number of links.
+#: build/admin.js:6
+#, js-format
+msgid "%d link switched off."
+msgid_plural "%d links switched off."
+msgstr[0] "%d link disattivato."
+msgstr[1] "%d link disattivati."
+
+#. translators: %d: number of links.
+#: build/admin.js:8
+#, js-format
+msgid "%d link deleted, with its statistics."
+msgid_plural "%d links deleted, with their statistics."
+msgstr[0] "%d link eliminato, con le sue statistiche."
+msgstr[1] "%d link eliminati, con le loro statistiche."
+
+#. translators: %s: short link address.
+#: build/admin.js:8
+#, js-format
+msgid "Delete %s?"
+msgstr "Eliminare %s?"
+
+#. translators: %d: number of links.
+#: build/admin.js:8
+#, js-format
+msgid "Delete %d link?"
+msgid_plural "Delete %d links?"
+msgstr[0] "Eliminare %d link?"
+msgstr[1] "Eliminare %d link?"
+
+#: build/admin.js:8
+msgid "State"
+msgstr "Stato"
+
+#: build/admin.js:8
+msgid "All"
+msgstr "Tutti"
+
+#: build/admin.js:8
+#: build/admin.js:12
+msgid "Active"
+msgstr "Attivo"
+
+#: build/admin.js:8
+msgid "Off"
+msgstr "Disattivato"
+
+#: build/admin.js:8
+msgid "Search links"
+msgstr "Cerca link"
+
+#: build/admin.js:8
+msgid "Slug or destination"
+msgstr "Slug o destinazione"
+
+#: build/admin.js:8
+msgid "Search"
+msgstr "Cerca"
+
+#: build/admin.js:8
+msgid "No link matches"
+msgstr "Nessun link corrisponde"
+
+#: build/admin.js:8
+msgid "Try another word, or show all links."
+msgstr "Prova un’altra parola o mostra tutti i link."
+
+#: build/admin.js:8
+msgid "No short links yet"
+msgstr "Ancora nessun link breve"
+
+#: build/admin.js:8
+msgid "Create the first link"
+msgstr "Crea il primo link"
+
+#: build/admin.js:8
+msgid "A short link like yoursite.com/qr sends people where you choose, and you can change where at any time — even after the QR code is printed."
+msgstr "Un link breve come iltuosito.it/qr porta le persone dove scegli tu, e puoi cambiare dove in qualsiasi momento — anche dopo aver stampato il codice QR."
+
+#. translators: %d: number of selected links.
+#: build/admin.js:8
+#, js-format
+msgid "%d selected"
+msgid_plural "%d selected"
+msgstr[0] "%d selezionato"
+msgstr[1] "%d selezionati"
+
+#: build/admin.js:8
+msgid "Activate"
+msgstr "Attiva"
+
+#: build/admin.js:8
+msgid "Switch off"
+msgstr "Disattiva"
+
+#: build/admin.js:8
+#: build/admin.js:12
+msgid "Delete"
+msgstr "Elimina"
+
+#: build/admin.js:8
+msgid "Select all"
+msgstr "Seleziona tutti"
+
+#: build/admin.js:8
+#: build/admin.js:12
+msgid "Short link"
+msgstr "Link breve"
+
+#: build/admin.js:8
+msgid "Code"
+msgstr "Codice"
+
+#: build/admin.js:8
+#: build/admin.js:12
+msgid "Openings"
+msgstr "Aperture"
+
+#: build/admin.js:8
+msgid "Last 30 days"
+msgstr "Ultimi 30 giorni"
+
+#: build/admin.js:8
+msgid "Last opened"
+msgstr "Ultima apertura"
+
+#: build/admin.js:8
+msgid "Actions"
+msgstr "Azioni"
+
+#. translators: %s: slug.
+#: build/admin.js:8
+#, js-format
+msgid "Select %s"
+msgstr "Seleziona %s"
+
+#: build/admin.js:8
+msgid "More actions"
+msgstr "Altre azioni"
+
+#: build/admin.js:8
+msgid "Edit"
+msgstr "Modifica"
+
+#: build/admin.js:8
+msgid "Download QR (SVG)"
+msgstr "Scarica QR (SVG)"
+
+#: build/admin.js:8
+msgid "Download QR (PNG)"
+msgstr "Scarica QR (PNG)"
+
+#. translators: %s: short link address.
+#: build/admin.js:8
+#, js-format
+msgid "%s is active again."
+msgstr "%s è di nuovo attivo."
+
+#. translators: %s: short link address.
+#: build/admin.js:8
+#, js-format
+msgid "%s is off: it no longer redirects."
+msgstr "%s è disattivato: non reindirizza più."
+
+#: build/admin.js:8
+#: build/admin.js:12
+msgid "The statistics go with it. A QR code already printed will stop working (or lead to the fallback address, if you set one)."
+msgstr "Le statistiche vanno perse con il link. Un codice QR già stampato smetterà di funzionare (o porterà all’indirizzo di ripiego, se ne hai impostato uno)."
+
+#: build/admin.js:8
+msgid "QR code"
+msgstr "Codice QR"
+
+#: build/admin.js:8
+msgid "Changes here are saved with the link. Print the SVG: it stays sharp at any size."
+msgstr "Le modifiche fatte qui vengono salvate con il link. Stampa l’SVG: resta nitido a qualsiasi dimensione."
+
+#. translators: %s: the encoded text.
+#: build/admin.js:8
+#, js-format
+msgid "QR code for %s"
+msgstr "Codice QR per %s"
+
+#: build/admin.js:8
+msgid "Drawing…"
+msgstr "Disegno in corso…"
+
+#: build/admin.js:8
+msgid "Reads"
+msgstr "Contiene"
+
+#: build/admin.js:8
+msgid "Grid"
+msgstr "Griglia"
+
+#. translators: 1: modules per side, 2: QR version.
+#: build/admin.js:8
+#, js-format
+msgid "%1$d×%1$d modules (version %2$d)"
+msgstr "%1$d×%1$d moduli (versione %2$d)"
+
+#: build/admin.js:8
+msgid "Recoverable"
+msgstr "Recuperabile"
+
+#. translators: %d: percentage.
+#: build/admin.js:8
+#, js-format
+msgid "%d%% of the code"
+msgstr "%d%% del codice"
+
+#: build/admin.js:8
+msgid "Module"
+msgstr "Modulo"
+
+#. translators: %s: size in millimetres.
+#: build/admin.js:8
+#, js-format
+msgid "%s mm at the print size"
+msgstr "%s mm alla dimensione di stampa"
+
+#: build/admin.js:8
+msgid "Error correction"
+msgstr "Correzione d’errore"
+
+#. translators: 1: error correction level (L, M, Q, H), 2: percentage.
+#: build/admin.js:9
+#, js-format
+msgid "%1$s — %2$d%% can be damaged (recommended)"
+msgstr "%1$s — si può danneggiare il %2$d%% (consigliato)"
+
+#. translators: 1: error correction level (L, M, Q, H), 2: percentage.
+#: build/admin.js:10
+#, js-format
+msgid "%1$s — %2$d%% can be damaged"
+msgstr "%1$s — si può danneggiare il %2$d%%"
+
+#: build/admin.js:10
+msgid "More correction survives scratches and logos, but needs a bigger grid."
+msgstr "Una correzione più alta resiste a graffi e loghi, ma richiede una griglia più grande."
+
+#: build/admin.js:10
+msgid "Address in upper case, for a smaller QR"
+msgstr "Indirizzo in maiuscolo, per un QR più piccolo"
+
+#. translators: 1: modules with upper case, 2: modules with lower case.
+#: build/admin.js:10
+#, js-format
+msgid "Upper case: %1$d×%1$d modules. Lower case would be %2$d×%2$d. Phones open both the same."
+msgstr "Maiuscolo: %1$d×%1$d moduli. Minuscolo sarebbe %2$d×%2$d. I telefoni aprono entrambi allo stesso modo."
+
+#. translators: 1: modules with lower case, 2: modules with upper case.
+#: build/admin.js:10
+#, js-format
+msgid "Lower case: %1$d×%1$d modules. Upper case would be %2$d×%2$d."
+msgstr "Minuscolo: %1$d×%1$d moduli. Maiuscolo sarebbe %2$d×%2$d."
+
+#: build/admin.js:10
+msgid "Add ?src= to tell this QR apart"
+msgstr "Aggiungi ?src= per distinguere questo QR"
+
+#: build/admin.js:10
+msgid "For several QR codes to the same link (card, flyer, window): the statistics show each one."
+msgstr "Per più codici QR verso lo stesso link (biglietto da visita, volantino, vetrina): le statistiche mostrano ciascuno."
+
+#: build/admin.js:10
+msgid "src value"
+msgstr "Valore di src"
+
+#: build/admin.js:10
+msgid "Modules"
+msgstr "Moduli"
+
+#: build/admin.js:10
+msgid "Squares"
+msgstr "Quadrati"
+
+#: build/admin.js:10
+msgid "Dots"
+msgstr "Punti"
+
+#: build/admin.js:10
+msgid "Corners"
+msgstr "Riquadri agli angoli"
+
+#: build/admin.js:10
+msgid "Square"
+msgstr "Quadrato"
+
+#: build/admin.js:10
+msgid "Rounded"
+msgstr "Arrotondato"
+
+#: build/admin.js:10
+msgid "Background"
+msgstr "Sfondo"
+
+#. translators: %s: contrast ratio, e.g. 2.1.
+#: build/admin.js:10
+#, js-format
+msgid "Low contrast between the two colours (%s:1): some phones will not read it. Keep the modules much darker than the background."
+msgstr "Contrasto basso tra i due colori (%s:1): alcuni telefoni non lo leggeranno. Tieni i moduli molto più scuri dello sfondo."
+
+#: build/admin.js:10
+msgid "Inverted colours (light modules on dark)"
+msgstr "Colori invertiti (moduli chiari su scuro)"
+
+#: build/admin.js:10
+msgid "Some scanning apps do not read inverted QR codes: try it with several phones before printing."
+msgstr "Alcune app di scansione non leggono i codici QR invertiti: provalo con più telefoni prima di stampare."
+
+#: build/admin.js:10
+msgid "Transparent background"
+msgstr "Sfondo trasparente"
+
+#: build/admin.js:10
+msgid "For printing on a light surface. Not used with inverted colours."
+msgstr "Per stampare su una superficie chiara. Non si usa con i colori invertiti."
+
+#: build/admin.js:10
+msgid "Margin (quiet zone), in modules"
+msgstr "Margine di rispetto, in moduli"
+
+#: build/admin.js:10
+msgid "Scanners need empty space around the code: 4 modules is the standard. 0 only if the design leaves that space already."
+msgstr "Gli scanner hanno bisogno di spazio vuoto attorno al codice: 4 moduli è lo standard. 0 solo se il design lascia già quello spazio."
+
+#: build/admin.js:10
+msgid "Printed size, margin included (mm)"
+msgstr "Dimensione di stampa, margine incluso (mm)"
+
+#. translators: %s: module size in mm.
+#: build/admin.js:10
+#, js-format
+msgid "Each module would be %s mm: below 0.4 mm many phones cannot read it. Print it bigger, or use a lower error correction or the upper-case address for a smaller grid."
+msgstr "Ogni modulo sarebbe di %s mm: sotto 0,4 mm molti telefoni non riescono a leggerlo. Stampalo più grande, oppure usa una correzione d’errore più bassa o l’indirizzo in maiuscolo per una griglia più piccola."
+
+#: build/admin.js:10
+msgid "Download SVG"
+msgstr "Scarica SVG"
+
+#: build/admin.js:10
+msgid "Save the link first"
+msgstr "Salva prima il link"
+
+#: build/admin.js:10
+msgid "Download PNG (1024 px)"
+msgstr "Scarica PNG (1024 px)"
+
+#. translators: %s: a day, e.g. "Monday 7 December".
+#: build/admin.js:10
+#, js-format
+msgid "week of %s"
+msgstr "settimana del %s"
+
+#. translators: 1: openings, 2: unique visitors, 3: a day, e.g. "Monday 7 December".
+#: build/admin.js:11
+#, js-format
+msgid "<strong>%1$s</strong> openings · <strong>%2$s</strong> visitors · %3$s"
+msgstr "<strong>%1$s</strong> aperture · <strong>%2$s</strong> visitatori · %3$s"
+
+#. translators: %s: number of openings.
+#: build/admin.js:12
+#, js-format
+msgid "<strong>%s</strong> opening in the period"
+msgid_plural "<strong>%s</strong> openings in the period"
+msgstr[0] "<strong>%s</strong> apertura nel periodo"
+msgstr[1] "<strong>%s</strong> aperture nel periodo"
+
+#. translators: %s: total openings.
+#: build/admin.js:12
+#, js-format
+msgid "Openings and unique visitors over the period: %s openings in total."
+msgstr "Aperture e visitatori unici nel periodo: %s aperture in totale."
+
+#: build/admin.js:12
+msgid "Unique visitors of the day"
+msgstr "Visitatori unici del giorno"
+
+#: build/admin.js:12
+msgid "Device"
+msgstr "Dispositivo"
+
+#: build/admin.js:12
+msgid "System"
+msgstr "Sistema"
+
+#: build/admin.js:12
+msgid "Browser"
+msgstr "Browser"
+
+#: build/admin.js:12
+msgid "Came from"
+msgstr "Provenienza"
+
+#: build/admin.js:12
+msgid "Country"
+msgstr "Paese"
+
+#: build/admin.js:12
+msgid "Language"
+msgstr "Lingua"
+
+#: build/admin.js:12
+msgid "QR (src)"
+msgstr "QR (src)"
+
+#: build/admin.js:12
+msgid "Direct (QR, typed, app)"
+msgstr "Diretto (QR, digitato, app)"
+
+#: build/admin.js:12
+msgid "Without src"
+msgstr "Senza src"
+
+#: build/admin.js:12
+msgid "Unknown"
+msgstr "Sconosciuto"
+
+#: build/admin.js:12
+msgid "Other"
+msgstr "Altro"
+
+#: build/admin.js:12
+msgid "Phone"
+msgstr "Telefono"
+
+#: build/admin.js:12
+msgid "Tablet"
+msgstr "Tablet"
+
+#: build/admin.js:12
+msgid "Computer"
+msgstr "Computer"
+
+#: build/admin.js:12
+msgid "Nothing yet."
+msgstr "Ancora niente."
+
+#: build/admin.js:12
+msgid "Cache check"
+msgstr "Controllo della cache"
+
+#: build/admin.js:12
+msgid "Opens one of your links as a visitor would and reads the answer: the code, where it leads, and whether a cache answered instead of WordPress. Nothing is counted."
+msgstr "Apre uno dei tuoi link come farebbe un visitatore e legge la risposta: il codice, dove porta e se a rispondere è stata una cache invece di WordPress. Non viene contato nulla."
+
+#: build/admin.js:12
+msgid "Check"
+msgstr "Controlla"
+
+#. translators: %s: slug.
+#: build/admin.js:12
+#, js-format
+msgid "Edit /%s"
+msgstr "Modifica /%s"
+
+#. translators: %s: short link address.
+#: build/admin.js:12
+#, js-format
+msgid "Saved. %s sends people to the new destination from now on."
+msgstr "Salvato. %s porta le persone alla nuova destinazione da ora in poi."
+
+#: build/admin.js:12
+msgid "Save changes"
+msgstr "Salva le modifiche"
+
+#: build/admin.js:12
+msgid "Create link"
+msgstr "Crea link"
+
+#: build/admin.js:12
+msgid "Saved"
+msgstr "Salvato"
+
+#: build/admin.js:12
+msgid "Address and destination"
+msgstr "Indirizzo e destinazione"
+
+#: build/admin.js:12
+msgid "Lower-case letters, digits and dashes. /QR and /qr open the same link."
+msgstr "Lettere minuscole, cifre e trattini. /QR e /qr aprono lo stesso link."
+
+#: build/admin.js:12
+msgid "Checking…"
+msgstr "Verifica in corso…"
+
+#: build/admin.js:12
+msgid "Open it"
+msgstr "Aprilo"
+
+#: build/admin.js:12
+msgid "Destination"
+msgstr "Destinazione"
+
+#: build/admin.js:12
+msgid "A full address starting with https:// or http://."
+msgstr "Un indirizzo completo che inizia con https:// o http://."
+
+#: build/admin.js:12
+msgid "Change it whenever you like: printed QR codes follow."
+msgstr "Cambiala quando vuoi: i codici QR stampati la seguono."
+
+#: build/admin.js:12
+msgid "Redirect code"
+msgstr "Codice di redirect"
+
+#: build/admin.js:12
+#: build/admin.js:13
+msgid "302 — temporary (recommended)"
+msgstr "302 — temporaneo (consigliato)"
+
+#: build/admin.js:12
+#: build/admin.js:13
+msgid "307 — temporary, keeps the method"
+msgstr "307 — temporaneo, mantiene il metodo"
+
+#: build/admin.js:12
+#: build/admin.js:13
+msgid "301 — permanent"
+msgstr "301 — permanente"
+
+#: build/admin.js:12
+msgid "Browsers remember a 301: later openings from the same device no longer pass through the site, so they are not counted and a change of destination does not reach them."
+msgstr "I browser ricordano un 301: le aperture successive dallo stesso dispositivo non passano più dal sito, quindi non vengono contate e un cambio di destinazione non le raggiunge."
+
+#: build/admin.js:12
+msgid "Off: the link stops redirecting (or goes to the fallback address of the settings)."
+msgstr "Disattivato: il link smette di reindirizzare (o porta all’indirizzo di ripiego delle impostazioni)."
+
+#: build/admin.js:12
+msgid "Campaign (UTM)"
+msgstr "Campagna (UTM)"
+
+#: build/admin.js:12
+msgid "Added to the destination when it does not have them already, so your analytics know where people came from."
+msgstr "Aggiunti alla destinazione quando non li ha già, così le tue analytics sanno da dove arrivano le persone."
+
+#: build/admin.js:12
+msgid "Forward the link’s own parameters"
+msgstr "Inoltra i parametri del link"
+
+#: build/admin.js:12
+msgid "yoursite.com/qr?x=1 adds x=1 to the destination (never replacing one it has). src is kept for the statistics."
+msgstr "iltuosito.it/qr?x=1 aggiunge x=1 alla destinazione (senza mai sostituirne uno già presente). src resta per le statistiche."
+
+#: build/admin.js:12
+msgid "Where people land"
+msgstr "Dove arrivano le persone"
+
+#: build/admin.js:12
+msgid "Type the destination to see it."
+msgstr "Scrivi la destinazione per vederla."
+
+#: build/admin.js:12
+msgid "Note"
+msgstr "Nota"
+
+#: build/admin.js:12
+msgid "For you, never shown to visitors"
+msgstr "Per te, mai mostrata ai visitatori"
+
+#: build/admin.js:12
+msgid "e.g. QR on the business cards, printed December 2026"
+msgstr "es. QR sui biglietti da visita, stampato a dicembre 2026"
+
+#: build/admin.js:12
+msgid "Its statistics go too. Printed QR codes stop working: switching it off may be enough."
+msgstr "Vanno via anche le sue statistiche. I codici QR stampati smettono di funzionare: forse basta disattivarlo."
+
+#: build/admin.js:12
+msgid "Delete this link"
+msgstr "Elimina questo link"
+
+#. translators: %s: slug.
+#: build/admin.js:12
+#, js-format
+msgid "Delete /%s?"
+msgstr "Eliminare /%s?"
+
+#. translators: %s: short link address.
+#: build/admin.js:12
+#, js-format
+msgid "Statistics of %s"
+msgstr "Statistiche di %s"
+
+#: build/admin.js:12
+msgid "Edit link"
+msgstr "Modifica link"
+
+#: build/admin.js:12
+msgid "Export CSV"
+msgstr "Esporta CSV"
+
+#: build/admin.js:12
+msgid "Period"
+msgstr "Periodo"
+
+#: build/admin.js:12
+msgid "7 days"
+msgstr "7 giorni"
+
+#: build/admin.js:12
+msgid "30 days"
+msgstr "30 giorni"
+
+#: build/admin.js:12
+msgid "12 months"
+msgstr "12 mesi"
+
+#: build/admin.js:12
+msgid "Custom"
+msgstr "Personalizzato"
+
+#: build/admin.js:12
+msgid "From"
+msgstr "Da"
+
+#: build/admin.js:12
+msgid "To"
+msgstr "A"
+
+#: build/admin.js:12
+msgid "Link"
+msgstr "Link"
+
+#: build/admin.js:12
+msgid "All links"
+msgstr "Tutti i link"
+
+#: build/admin.js:12
+msgid "Repeated scans within 30 seconds count once."
+msgstr "Le scansioni ripetute entro 30 secondi contano una volta."
+
+#: build/admin.js:12
+msgid "Unique visitors"
+msgstr "Visitatori unici"
+
+#: build/admin.js:12
+msgid "Counted day by day: the same person on two days is two."
+msgstr "Contati giorno per giorno: la stessa persona in due giorni vale due."
+
+#: build/admin.js:12
+msgid "Automatic openings left out"
+msgstr "Aperture automatiche escluse"
+
+#: build/admin.js:12
+msgid "Automatic openings included"
+msgstr "Aperture automatiche incluse"
+
+#: build/admin.js:12
+msgid "Link previews (WhatsApp, Telegram…), search engines, prefetches, scripts."
+msgstr "Anteprime dei link (WhatsApp, Telegram…), motori di ricerca, prefetch, script."
+
+#: build/admin.js:12
+msgid "Day by day"
+msgstr "Giorno per giorno"
+
+#: build/admin.js:12
+msgid "No openings in this period"
+msgstr "Nessuna apertura in questo periodo"
+
+#: build/admin.js:12
+msgid "Scan the QR code or open the link: the opening shows up here at once."
+msgstr "Scansiona il codice QR o apri il link: l’apertura compare qui subito."
+
+#: build/admin.js:12
+msgid "Settings saved."
+msgstr "Impostazioni salvate."
+
+#: build/admin.js:12
+msgid "Without the prefix, these links share an address with something on the site, and answer first:"
+msgstr "Senza il prefisso, questi link condividono un indirizzo con qualcosa del sito e rispondono per primi:"
+
+#: build/admin.js:12
+#: build/admin.js:13
+msgid "Statistics and privacy"
+msgstr "Statistiche e privacy"
+
+#: build/admin.js:12
+#: build/admin.js:13
+msgid "Webhook"
+msgstr "Webhook"
+
+#: build/admin.js:12
+#: build/admin.js:13
+msgid "Data"
+msgstr "Dati"
+
+#: build/admin.js:12
+msgid "Settings sections"
+msgstr "Sezioni delle impostazioni"
+
+#: build/admin.js:12
+msgid "Prefix"
+msgstr "Prefisso"
+
+#. translators: %s: an example link address.
+#: build/admin.js:13
+#, js-format
+msgid "Empty: links live at the top of the site, beside the pages. With a prefix (e.g. go) they live under it, and can never cover a page. Example: %s"
+msgstr "Vuoto: i link stanno in cima al sito, accanto alle pagine. Con un prefisso (es. go) stanno sotto di esso e non possono mai coprire una pagina. Esempio: %s"
+
+#: build/admin.js:13
+msgid "(none)"
+msgstr "(nessuno)"
+
+#: build/admin.js:13
+msgid "QR codes already printed keep the old address: changing the prefix breaks them."
+msgstr "I codici QR già stampati mantengono il vecchio indirizzo: cambiare il prefisso li fa smettere di funzionare."
+
+#: build/admin.js:13
+msgid "Redirect code for new links"
+msgstr "Codice di redirect per i nuovi link"
+
+#: build/admin.js:13
+msgid "Recognise links with the language prefix too"
+msgstr "Riconosci i link anche con il prefisso della lingua"
+
+#. translators: %s: language codes, e.g. "it, en".
+#: build/admin.js:13
+#, js-format
+msgid "With Polylang: /en/qr opens the same link as /qr (languages: %s)."
+msgstr "Con Polylang: /en/qr apre lo stesso link di /qr (lingue: %s)."
+
+#: build/admin.js:13
+msgid "Only with Polylang active."
+msgstr "Solo con Polylang attivo."
+
+#: build/admin.js:13
+msgid "Fallback address"
+msgstr "Indirizzo di ripiego"
+
+#: build/admin.js:13
+msgid "Where a switched-off link sends people (and, with a prefix, an unknown one). Empty: the site’s normal “page not found”."
+msgstr "Dove manda le persone un link disattivato (e, con un prefisso, uno sconosciuto). Vuoto: la normale “pagina non trovata” del sito."
+
+#: build/admin.js:13
+msgid "No cookies, no IP stored: the plugin needs no cookie banner. See the suggested text in Settings → Privacy."
+msgstr "Niente cookie, nessun IP salvato: il plugin non richiede un banner per i cookie. Vedi il testo suggerito in Impostazioni → Privacy."
+
+#: build/admin.js:13
+msgid "Leave automatic openings out of the statistics"
+msgstr "Escludi le aperture automatiche dalle statistiche"
+
+#: build/admin.js:13
+msgid "Link previews, search engines, prefetches and scripts are still recorded, and counted apart."
+msgstr "Anteprime dei link, motori di ricerca, prefetch e script vengono comunque registrati e contati a parte."
+
+#: build/admin.js:13
+msgid "Keep openings for"
+msgstr "Conserva le aperture per"
+
+#. translators: %d: months.
+#: build/admin.js:13
+#, js-format
+msgid "%d months"
+msgstr "%d mesi"
+
+#: build/admin.js:13
+msgid "Header with the visitor’s IP, behind a proxy"
+msgstr "Header con l’IP del visitatore, dietro un proxy"
+
+#: build/admin.js:13
+msgid "Only if the site is behind Cloudflare or another proxy: e.g. CF-Connecting-IP. Empty: the connection’s address (REMOTE_ADDR). Anyone can send a header, so name one only if the proxy always sets it. The IP is never stored."
+msgstr "Solo se il sito è dietro Cloudflare o un altro proxy: es. CF-Connecting-IP. Vuoto: l’indirizzo della connessione (REMOTE_ADDR). Chiunque può inviare un header, quindi indicane uno solo se il proxy lo imposta sempre. L’IP non viene mai salvato."
+
+#: build/admin.js:13
+msgid "Header with the country"
+msgstr "Header con il paese"
+
+#: build/admin.js:13
+msgid "Two letters set by the proxy (Cloudflare: CF-IPCountry). Empty: no country."
+msgstr "Due lettere impostate dal proxy (Cloudflare: CF-IPCountry). Vuoto: nessun paese."
+
+#: build/admin.js:13
+msgid "After every counted opening, a POST with its anonymous data (JSON) to another service, e.g. your analytics. Without waiting for an answer, and without retries."
+msgstr "Dopo ogni apertura contata, un POST con i suoi dati anonimi (JSON) a un altro servizio, ad esempio le tue analytics. Senza attendere una risposta e senza nuovi tentativi."
+
+#: build/admin.js:13
+msgid "Address"
+msgstr "Indirizzo"
+
+#: build/admin.js:13
+msgid "Secret"
+msgstr "Segreto"
+
+#: build/admin.js:13
+msgid "Signs each request: X-QR-Redirect-Signature: sha256=HMAC of the body with this secret."
+msgstr "Firma ogni richiesta: X-QR-Redirect-Signature: sha256=HMAC del corpo con questo segreto."
+
+#: build/admin.js:13
+msgid "Delete links and statistics when the plugin is deleted"
+msgstr "Elimina link e statistiche quando il plugin viene eliminato"
+
+#: build/admin.js:13
+msgid "Off: deleting the plugin keeps them, so printed QR codes work again after a reinstall."
+msgstr "Disattivato: eliminando il plugin restano, così i codici QR stampati funzionano di nuovo dopo una reinstallazione."
+
+#. translators: %s: version.
+#: build/admin.js:13
+#, js-format
+msgid "QR Redirect %s"
+msgstr "QR Redirect %s"

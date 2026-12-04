@@ -1,0 +1,22 @@
+# Static analysis: level 6 over the plugin's own code, with WordPress and WP-CLI stubs.
+# Polylang ships no stubs: its functions are guarded at runtime with function_exists.
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+parameters:
+    level: 6
+    paths:
+        - qr-redirect.php
+        - uninstall.php
+        - includes
+    scanFiles:
+        - vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
+    scanDirectories:
+        - lib
+    bootstrapFiles:
+        - tests/phpstan/constants.php
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        - '#Function pll_[a-z_]+ not found#'
+        - '#Function (wp_register_ability|wp_register_ability_category|litespeed_finish_request) not found#'
+        - identifier: missingType.iterableValue

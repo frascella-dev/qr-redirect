@@ -1,0 +1,1317 @@
+// The panel, in the family's look (Chiaro, Agenda, Postino): it sits on
+// @wordpress/components and adds only what is missing: the header, the cards, the big
+// numbers, the tables. The brand is the icon's ochre.
+
+.qr-redirect-screen {
+	--qr-redirect-ink: #1e1e1e;
+	--qr-redirect-muted: #5f6368;
+	--qr-redirect-faint: #646970;
+	--qr-redirect-line: #e2e4e7;
+	--qr-redirect-soft: #f6f7f9;
+	--qr-redirect-card: #fff;
+	--qr-redirect-brand: #9c5d00;
+	--qr-redirect-brand-soft: #fdf1dc;
+	--qr-redirect-green: #107a3d;
+	--qr-redirect-green-soft: #e6f4ea;
+	--qr-redirect-amber: #8a5a00;
+	--qr-redirect-amber-soft: #fff4d6;
+	--qr-redirect-red: #b32d2e;
+	--qr-redirect-red-soft: #fcebea;
+	--qr-redirect-radius: 12px;
+
+	background: #f3f4f6;
+
+	#wpcontent {
+		padding-left: 0;
+	}
+
+	#wpbody-content {
+		padding-bottom: 48px;
+	}
+
+	// Notices from WordPress and other plugins stay, but within the right margin.
+	#wpbody-content > .notice,
+	#wpbody-content > .update-nag {
+		margin: 16px 32px 0;
+	}
+}
+
+.qr-redirect-wrap {
+	margin: 0;
+}
+
+.qr-redirect-app {
+	color: var(--qr-redirect-ink);
+	font-size: 14px;
+	line-height: 1.5;
+
+	> .components-notice,
+	.qr-redirect-notice {
+		margin: 0 32px 20px;
+	}
+
+	> :not(.qr-redirect-header):not(.components-notice):not(.qr-redirect-notice) {
+		margin-left: 32px;
+		margin-right: 32px;
+	}
+
+	@media (max-width: 782px) {
+		> :not(.qr-redirect-header):not(.components-notice):not(.qr-redirect-notice) {
+			margin-left: 12px;
+			margin-right: 12px;
+		}
+
+		> .components-notice,
+		.qr-redirect-notice {
+			margin-left: 12px;
+			margin-right: 12px;
+		}
+	}
+
+	code {
+		background: var(--qr-redirect-soft);
+		border-radius: 4px;
+		font-size: 12.5px;
+		padding: 1px 5px;
+	}
+
+	.is-mono textarea,
+	textarea.is-mono {
+		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-size: 13px;
+	}
+}
+
+/* Header ------------------------------------------------------------------- */
+
+.qr-redirect-header {
+	background: #fff;
+	border-bottom: 1px solid var(--qr-redirect-line);
+	margin-bottom: 28px;
+	padding: 20px 32px 0;
+
+	@media (max-width: 782px) {
+		padding: 16px 12px 0;
+	}
+
+	&__top {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+		justify-content: space-between;
+	}
+
+	&__actions {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+}
+
+.qr-redirect-brand {
+	align-items: center;
+	display: flex;
+	gap: 14px;
+	min-width: 0;
+
+	img {
+		border-radius: 10px;
+		box-shadow: 0 4px 12px rgba(156, 93, 0, 0.25);
+		display: block;
+		flex: none;
+		height: 44px;
+		width: 44px;
+	}
+
+	> div {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		min-height: 44px;
+		min-width: 0;
+	}
+
+	&__kicker {
+		color: var(--qr-redirect-muted);
+		display: block;
+		font-size: 12px;
+		letter-spacing: 0.02em;
+		line-height: 16px;
+	}
+
+	// WordPress's `.wrap h1` is more specific than a single class and adds 13px of
+	// padding: win it with specificity here, not with !important.
+	.qr-redirect-wrap &__title {
+		font-size: 22px;
+		font-weight: 600;
+		line-height: 28px;
+		margin: 0;
+		overflow: hidden;
+		padding: 0;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+.qr-redirect-tabs {
+	display: flex;
+	gap: 4px;
+	// The first tab's text on the icon's axis, not its border.
+	margin: 16px 0 0 -12px;
+	overflow-x: auto;
+}
+
+.qr-redirect-tab {
+	border-bottom: 2px solid transparent;
+	color: var(--qr-redirect-muted);
+	font-weight: 500;
+	padding: 10px 12px 12px;
+	text-decoration: none;
+	white-space: nowrap;
+
+	&:hover {
+		color: var(--qr-redirect-ink);
+	}
+
+	&:focus {
+		box-shadow: none;
+		outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+		outline-offset: -2px;
+	}
+
+	&.is-active {
+		border-bottom-color: var(--qr-redirect-brand);
+		color: var(--qr-redirect-ink);
+	}
+}
+
+/* Cards -------------------------------------------------------------------- */
+
+.qr-redirect-card {
+	background: var(--qr-redirect-card);
+	border: 1px solid var(--qr-redirect-line);
+	border-radius: var(--qr-redirect-radius);
+	margin-bottom: 20px;
+
+	&__head {
+		align-items: flex-start;
+		display: flex;
+		gap: 16px;
+		justify-content: space-between;
+		padding: 18px 22px 0;
+
+		&:last-child {
+			padding-bottom: 18px;
+		}
+	}
+
+	&__title {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		font-size: 15px;
+		font-weight: 600;
+		gap: 8px;
+		margin: 0;
+	}
+
+	&__subtitle {
+		color: var(--qr-redirect-muted);
+		margin: 4px 0 0;
+		max-width: 80ch;
+		text-wrap: pretty;
+	}
+
+	&__actions {
+		flex: none;
+	}
+
+	&__body {
+		padding: 18px 22px 22px;
+
+		&.is-flush {
+			padding: 12px 0 0;
+		}
+	}
+
+	> .qr-redirect-card__body.is-flush:first-child {
+		padding-top: 0;
+	}
+
+	// Something needs attention.
+	&--attention {
+		border-color: #ecd3a6;
+		box-shadow: inset 3px 0 0 var(--qr-redirect-brand);
+	}
+}
+
+.qr-redirect-grid {
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin-bottom: 20px;
+
+	> .qr-redirect-card {
+		margin: 0;
+	}
+
+	@media (max-width: 1100px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.qr-redirect-loading {
+	align-items: center;
+	color: var(--qr-redirect-muted);
+	display: flex;
+	gap: 8px;
+	padding: 40px 0;
+
+	.components-spinner {
+		margin: 0;
+	}
+}
+
+.qr-redirect-card .qr-redirect-loading {
+	padding: 8px 0;
+}
+
+.qr-redirect-empty {
+	padding: 48px 24px;
+	text-align: center;
+
+	&__title {
+		font-size: 15px;
+		font-weight: 600;
+		margin: 0 0 6px;
+	}
+
+	&__text {
+		color: var(--qr-redirect-muted);
+		margin: 0 auto 16px;
+		max-width: 46ch;
+	}
+}
+
+/* Big numbers -------------------------------------------------------------- */
+
+// One grid, three columns, for the numbers and the cards below: the edges of every
+// row fall on the same lines.
+.qr-redirect-dashboard {
+	align-items: stretch;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+
+	> .qr-redirect-card {
+		margin: 0;
+	}
+
+	&__wide {
+		grid-column: span 2;
+	}
+
+	&__tall {
+		grid-row: span 2;
+	}
+
+	&__full {
+		grid-column: 1 / -1;
+	}
+
+	@media (max-width: 1100px) {
+		grid-template-columns: 1fr;
+
+		&__wide,
+		&__full {
+			grid-column: auto;
+		}
+
+		&__tall {
+			grid-row: auto;
+		}
+	}
+}
+
+.qr-redirect-stat {
+	background: #fff;
+	border: 1px solid var(--qr-redirect-line);
+	border-radius: var(--qr-redirect-radius);
+	color: inherit;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 18px 22px 20px;
+	text-decoration: none;
+	transition: border-color 0.15s, box-shadow 0.15s;
+
+	&:hover,
+	&:focus {
+		border-color: #c9ccd1;
+		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+		color: inherit;
+	}
+
+	&__label {
+		color: var(--qr-redirect-muted);
+		font-weight: 500;
+	}
+
+	&__value {
+		font-size: 40px;
+		font-variant-numeric: tabular-nums;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
+	}
+
+	&__note {
+		color: var(--qr-redirect-faint);
+		font-size: 13px;
+	}
+
+	&.is-accent {
+		background: linear-gradient(135deg, #472700 0%, #9c5d00 60%, #c88410 100%);
+		border-color: transparent;
+		color: #fff;
+
+		.qr-redirect-stat__label,
+		.qr-redirect-stat__note {
+			color: rgba(255, 255, 255, 0.8);
+		}
+
+		&:hover,
+		&:focus {
+			box-shadow: 0 8px 24px rgba(156, 93, 0, 0.3);
+			color: #fff;
+		}
+	}
+
+}
+
+/* Lists -------------------------------------------------------------------- */
+
+.qr-redirect-mini-list {
+	list-style: none;
+	margin: 0;
+
+	li {
+		border-top: 1px solid var(--qr-redirect-line);
+		margin: 0;
+	}
+
+	a {
+		color: inherit;
+		display: block;
+		padding: 12px 22px;
+		text-decoration: none;
+
+		&:hover {
+			background: var(--qr-redirect-soft);
+		}
+	}
+
+	&__title {
+		align-items: center;
+		display: flex;
+		font-weight: 500;
+		gap: 8px;
+		margin-bottom: 4px;
+	}
+
+	&__meta {
+		color: var(--qr-redirect-muted);
+		display: block;
+		font-size: 13px;
+	}
+}
+
+.qr-redirect-badge {
+	background: #eef0f2;
+	border-radius: 999px;
+	color: #50575e;
+	display: inline-block;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 20px;
+	padding: 0 9px;
+	vertical-align: middle;
+	white-space: nowrap;
+
+	&.is-good {
+		background: var(--qr-redirect-green-soft);
+		color: var(--qr-redirect-green);
+	}
+
+	&.is-warn {
+		background: var(--qr-redirect-amber-soft);
+		color: var(--qr-redirect-amber);
+	}
+
+	&.is-bad {
+		background: var(--qr-redirect-red-soft);
+		color: var(--qr-redirect-red);
+	}
+
+	&.is-brand {
+		background: var(--qr-redirect-brand-soft);
+		color: var(--qr-redirect-brand);
+	}
+}
+
+.qr-redirect-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 6px;
+}
+
+.qr-redirect-tag {
+	border: 1px solid var(--qr-redirect-line);
+	border-radius: 6px;
+	color: var(--qr-redirect-muted);
+	font-size: 12px;
+	line-height: 18px;
+	padding: 0 6px;
+}
+
+.qr-redirect-table {
+	border-collapse: collapse;
+	width: 100%;
+
+	th {
+		border-bottom: 1px solid var(--qr-redirect-line);
+		color: var(--qr-redirect-muted);
+		font-size: 12px;
+		font-weight: 500;
+		padding: 12px 22px;
+		text-align: left;
+	}
+
+	td {
+		border-bottom: 1px solid var(--qr-redirect-line);
+		height: 24px;
+		padding: 14px 22px;
+		vertical-align: middle;
+	}
+
+	th,
+	td {
+		line-height: 20px;
+		white-space: nowrap;
+
+		&:first-child {
+			white-space: normal;
+			width: 100%;
+		}
+	}
+
+	.qr-redirect-badge,
+	.components-button {
+		vertical-align: middle;
+	}
+
+	tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	tbody tr:hover td {
+		background: var(--qr-redirect-soft);
+	}
+
+	.is-actions {
+		text-align: right;
+		width: 1%;
+
+		.qr-redirect-buttons {
+			flex-wrap: nowrap;
+		}
+	}
+
+	&__primary {
+		color: var(--qr-redirect-ink);
+		display: block;
+		font-weight: 500;
+		overflow-wrap: anywhere;
+	}
+
+	&__secondary {
+		color: var(--qr-redirect-faint);
+		display: block;
+		font-size: 13px;
+		margin-top: 2px;
+	}
+
+	@media (max-width: 782px) {
+		th:nth-child(n + 3),
+		td:nth-child(n + 3):not(.is-actions):not([colspan]) {
+			display: none;
+		}
+
+		th,
+		td {
+			padding-left: 14px;
+			padding-right: 14px;
+		}
+	}
+}
+
+.qr-redirect-toolbar {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: space-between;
+	margin-bottom: 16px;
+
+	&__search {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+
+		.components-base-control {
+			width: 220px;
+		}
+	}
+}
+
+.qr-redirect-filters {
+	background: #e9ebee;
+	border-radius: 10px;
+	display: inline-flex;
+	gap: 2px;
+	padding: 3px;
+}
+
+.qr-redirect-filter {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	border-radius: 8px;
+	color: var(--qr-redirect-muted);
+	cursor: pointer;
+	display: inline-flex;
+	font: inherit;
+	font-weight: 500;
+	gap: 6px;
+	height: 32px;
+	line-height: 1;
+	padding: 0 12px;
+
+	&:hover {
+		color: var(--qr-redirect-ink);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	}
+
+	&.is-active {
+		background: #fff;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+		color: var(--qr-redirect-ink);
+	}
+}
+
+.qr-redirect-pager {
+	align-items: center;
+	border-top: 1px solid var(--qr-redirect-line);
+	color: var(--qr-redirect-muted);
+	display: flex;
+	justify-content: space-between;
+	padding: 12px 22px;
+
+	> div {
+		display: flex;
+		gap: 8px;
+	}
+}
+
+.qr-redirect-buttons {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+
+	.qr-redirect-card__body > & {
+		justify-content: flex-start;
+		margin-top: 16px;
+	}
+}
+
+.qr-redirect-hint {
+	color: var(--qr-redirect-muted);
+	font-size: 13px;
+}
+
+/* Modals ------------------------------------------------------------------- */
+
+.qr-redirect-modal-lead {
+	font-size: 15px;
+}
+
+.qr-redirect-modal-actions {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 24px;
+}
+
+/* Settings ----------------------------------------------------------------- */
+
+.qr-redirect-settings {
+	align-items: start;
+	display: grid;
+	gap: 24px;
+	grid-template-columns: 200px minmax(0, 1fr);
+
+	@media (max-width: 960px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.qr-redirect-side {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	position: sticky;
+	top: 52px;
+
+	@media (max-width: 960px) {
+		flex-direction: row;
+		overflow-x: auto;
+		position: static;
+	}
+
+	&__item {
+		background: transparent;
+		border: 0;
+		border-radius: 8px;
+		color: var(--qr-redirect-muted);
+		cursor: pointer;
+		font: inherit;
+		font-weight: 500;
+		padding: 9px 12px;
+		text-align: left;
+		white-space: nowrap;
+
+		&:hover {
+			background: #e9ebee;
+			color: var(--qr-redirect-ink);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+		}
+
+		&.is-active {
+			background: #fff;
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+			color: var(--qr-redirect-brand);
+		}
+	}
+}
+
+.qr-redirect-settings__main {
+	max-width: 880px;
+	min-width: 0;
+}
+
+.qr-redirect-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+
+	&--grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+
+		@media (max-width: 782px) {
+			grid-template-columns: 1fr;
+		}
+	}
+}
+
+.qr-redirect-checklist {
+	border: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+
+	.qr-redirect-hint {
+		margin: -4px 0 2px;
+	}
+}
+
+.qr-redirect-code {
+	background: #2a0a1a;
+	border-radius: 10px;
+	color: #fde6ef;
+	font-size: 12.5px;
+	line-height: 1.6;
+	margin: 0;
+	max-height: 480px;
+	overflow: auto;
+	padding: 16px 18px;
+	white-space: pre-wrap;
+	word-break: break-word;
+
+	&.is-light {
+		background: var(--qr-redirect-soft);
+		border: 1px solid var(--qr-redirect-line);
+		color: var(--qr-redirect-ink);
+	}
+}
+
+/* Fields ------------------------------------------------------------------- */
+
+// One look for every field. Native ones (TextControl, TextareaControl) carry the border
+// on the input; InputControl-based ones (numbers, selects, search) draw it on a separate
+// element, the "backdrop". Each is styled where its border lives, with the same values:
+// 40px, thin border, 8px corners, a focus ring.
+.qr-redirect-app {
+	--qr-redirect-field-border: #d0d4d9;
+	--qr-redirect-field-ring: 0 0 0 3px rgba(156, 93, 0, 0.18);
+
+	.components-text-control__input,
+	.components-textarea-control__input {
+		background: #fff;
+		border: 1px solid var(--qr-redirect-field-border);
+		border-radius: 8px;
+		box-shadow: none;
+		color: var(--qr-redirect-ink);
+		font-size: 14px;
+		line-height: 20px;
+		min-height: 40px;
+		padding: 9px 12px;
+		transition: border-color 0.12s, box-shadow 0.12s;
+
+		&:hover {
+			border-color: #a7aaad;
+		}
+
+		&:focus {
+			border-color: var(--qr-redirect-brand);
+			box-shadow: var(--qr-redirect-field-ring);
+			outline: none;
+		}
+
+		&::placeholder {
+			color: var(--qr-redirect-faint);
+		}
+
+		&:disabled {
+			background: var(--qr-redirect-soft);
+		}
+	}
+
+	.components-textarea-control__input {
+		resize: vertical;
+	}
+
+	.components-input-control__container {
+		background: #fff !important;
+		border-radius: 8px;
+
+		.components-input-control__backdrop {
+			border: 1px solid var(--qr-redirect-field-border) !important;
+			border-radius: 8px !important;
+			box-shadow: none !important;
+			transition: border-color 0.12s, box-shadow 0.12s;
+		}
+
+		&:hover .components-input-control__backdrop {
+			border-color: #a7aaad !important;
+		}
+
+		&:focus-within .components-input-control__backdrop {
+			border-color: var(--qr-redirect-brand) !important;
+			box-shadow: var(--qr-redirect-field-ring) !important;
+		}
+
+		input.components-input-control__input,
+		select.components-select-control__input {
+			color: var(--qr-redirect-ink);
+			font-size: 14px !important;
+			min-height: 40px !important;
+			padding-left: 12px !important;
+		}
+	}
+
+	// InputControl adds its own gap between label and field, on top of the margin:
+	// without it, side-by-side fields start at the same height.
+	.components-input-base {
+		gap: 0 !important;
+	}
+
+	// Labels: one style, including the ones InputControl writes in uppercase.
+	.components-base-control__label,
+	.components-input-control__label,
+	.components-input-control__label label,
+	.qr-redirect-field__label {
+		color: var(--qr-redirect-ink) !important;
+		display: block;
+		font-size: 12px !important;
+		font-weight: 600 !important;
+		letter-spacing: 0 !important;
+		line-height: 16px !important;
+		margin: 0 0 6px !important;
+		padding: 0 !important;
+		text-transform: none !important;
+	}
+
+	// Toggles and checkboxes keep their label beside the control, at reading size.
+	.components-toggle-control .components-toggle-control__label,
+	.components-toggle-control label,
+	.components-checkbox-control__label {
+		color: var(--qr-redirect-ink) !important;
+		display: inline !important;
+		font-size: 14px !important;
+		font-weight: 500 !important;
+		margin: 0 !important;
+	}
+
+	.components-base-control__help {
+		color: var(--qr-redirect-muted);
+		font-size: 12px;
+		line-height: 1.45;
+		margin-top: 6px;
+	}
+
+	// The combobox (protected content) draws its border on the token field's container.
+	.components-combobox-control .components-form-token-field__input-container {
+		background: #fff;
+		border: 1px solid var(--qr-redirect-field-border);
+		border-radius: 8px;
+		box-shadow: none;
+		min-height: 40px;
+		padding: 4px 8px;
+
+		&:hover {
+			border-color: #a7aaad;
+		}
+
+		&:focus-within {
+			border-color: var(--qr-redirect-brand);
+			box-shadow: var(--qr-redirect-field-ring);
+		}
+	}
+}
+
+/* Checks ------------------------------------------------------------------- */
+
+.qr-redirect-checks {
+	list-style: none;
+	margin: 0;
+
+	li {
+		align-items: flex-start;
+		border-top: 1px solid var(--qr-redirect-line);
+		display: flex;
+		gap: 12px;
+		margin: 0;
+		padding: 12px 0;
+
+		&:first-child {
+			border-top: 0;
+			padding-top: 0;
+		}
+	}
+
+	p {
+		color: var(--qr-redirect-muted);
+		margin: 2px 0 0;
+	}
+
+	code {
+		display: inline-block;
+		margin-top: 6px;
+	}
+
+	&__icon {
+		border-radius: 999px;
+		flex: none;
+		font-size: 12px;
+		font-weight: 700;
+		height: 20px;
+		line-height: 20px;
+		text-align: center;
+		width: 20px;
+	}
+
+	.is-good .qr-redirect-checks__icon {
+		background: var(--qr-redirect-green-soft);
+		color: var(--qr-redirect-green);
+	}
+
+	.is-recommended .qr-redirect-checks__icon {
+		background: var(--qr-redirect-amber-soft);
+		color: var(--qr-redirect-amber);
+	}
+
+	.is-critical .qr-redirect-checks__icon {
+		background: var(--qr-redirect-red-soft);
+		color: var(--qr-redirect-red);
+	}
+
+	&.is-compact {
+		li {
+			padding: 8px 0;
+		}
+
+		strong {
+			font-weight: 500;
+		}
+	}
+}
+
+/* Tools -------------------------------------------------------------------- */
+
+
+/* Chart (Agenda's, with a second series: unique visitors as a line) ------- */
+
+.qr-redirect-chart {
+	&__readout {
+		color: var(--qr-redirect-muted);
+		margin-bottom: 8px;
+		min-height: 21px;
+
+		strong {
+			color: var(--qr-redirect-ink);
+			font-size: 16px;
+			font-variant-numeric: tabular-nums;
+		}
+	}
+
+	&__legend {
+		color: var(--qr-redirect-muted);
+		display: flex;
+		font-size: 12px;
+		gap: 16px;
+		margin-top: 8px;
+
+		span::before {
+			border-radius: 2px;
+			content: "";
+			display: inline-block;
+			height: 10px;
+			margin-right: 6px;
+			vertical-align: -1px;
+			width: 10px;
+		}
+
+		.is-hits::before {
+			background: #e8b45c;
+		}
+
+		.is-visitors::before {
+			background: var(--qr-redirect-brand);
+			height: 2px;
+			vertical-align: 3px;
+		}
+	}
+
+	svg {
+		display: block;
+		height: auto;
+		width: 100%;
+	}
+
+	&__grid {
+		stroke: var(--qr-redirect-line);
+		stroke-dasharray: 2 4;
+	}
+
+	&__tick {
+		fill: var(--qr-redirect-faint);
+		font-size: 11px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__hit {
+		fill: transparent;
+	}
+
+	&__bar {
+		fill: #e8b45c;
+		pointer-events: none;
+		transition: fill 0.12s;
+
+		&.is-active {
+			fill: var(--qr-redirect-brand);
+		}
+
+		&.is-zero {
+			fill: var(--qr-redirect-line);
+		}
+	}
+
+	&__line {
+		fill: none;
+		pointer-events: none;
+		stroke: var(--qr-redirect-brand);
+		stroke-linejoin: round;
+		stroke-width: 2;
+	}
+}
+
+/* Breakdowns: a value, its share as a bar, its count --------------------- */
+
+.qr-redirect-bars {
+	list-style: none;
+	margin: 0;
+
+	li {
+		align-items: center;
+		display: grid;
+		gap: 4px 12px;
+		grid-template-columns: minmax(0, 1fr) auto;
+		margin: 0 0 10px;
+	}
+
+	&__label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__value {
+		color: var(--qr-redirect-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__track {
+		background: var(--qr-redirect-soft);
+		border-radius: 999px;
+		grid-column: 1 / -1;
+		height: 6px;
+		overflow: hidden;
+	}
+
+	&__fill {
+		background: var(--qr-redirect-brand);
+		border-radius: 999px;
+		display: block;
+		height: 100%;
+	}
+}
+
+.qr-redirect-period {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+
+	.components-base-control {
+		width: 170px;
+	}
+}
+
+/* Links list --------------------------------------------------------------- */
+
+.qr-redirect-table.qr-redirect-links {
+	th.is-check,
+	td.is-check {
+		padding-right: 0;
+		white-space: nowrap;
+		width: 1%;
+	}
+
+	th.is-check + th,
+	td.is-check + td {
+		white-space: normal;
+		width: 100%;
+	}
+
+	.is-check {
+
+		input {
+			margin: 0;
+		}
+	}
+
+	.qr-redirect-links__short {
+		align-items: center;
+		display: flex;
+		gap: 8px;
+	}
+
+	.qr-redirect-links__target {
+		color: var(--qr-redirect-faint);
+		display: block;
+		font-size: 13px;
+		margin-top: 2px;
+		max-width: 52ch;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.is-number {
+		font-variant-numeric: tabular-nums;
+		text-align: right;
+	}
+
+	tr.is-inactive .qr-redirect-table__primary {
+		color: var(--qr-redirect-faint);
+	}
+}
+
+.qr-redirect-bulk {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	padding: 0 22px 12px;
+}
+
+/* Editor ------------------------------------------------------------------- */
+
+.qr-redirect-editor {
+	align-items: start;
+	display: grid;
+	gap: 20px;
+	grid-template-columns: minmax(0, 1fr) 400px;
+
+	> div > .qr-redirect-card:last-child {
+		margin-bottom: 0;
+	}
+
+	@media (max-width: 1200px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.qr-redirect-fields-row {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.qr-redirect-slug {
+	&__status {
+		align-items: center;
+		display: flex;
+		font-size: 13px;
+		gap: 6px;
+		margin-top: 8px;
+
+		&.is-ok {
+			color: var(--qr-redirect-green);
+		}
+
+		&.is-bad {
+			color: var(--qr-redirect-red);
+		}
+
+		&.is-checking {
+			color: var(--qr-redirect-muted);
+		}
+	}
+}
+
+.qr-redirect-url {
+	background: var(--qr-redirect-soft);
+	border: 1px solid var(--qr-redirect-line);
+	border-radius: 8px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 12.5px;
+	overflow-wrap: anywhere;
+	padding: 10px 12px;
+
+	mark {
+		background: var(--qr-redirect-brand-soft);
+		border-radius: 3px;
+		color: var(--qr-redirect-brand);
+		padding: 0 2px;
+	}
+}
+
+.qr-redirect-panel {
+	position: sticky;
+	top: 52px;
+
+	@media (max-width: 1200px) {
+		position: static;
+	}
+}
+
+.qr-redirect-qr {
+	align-items: center;
+	background:
+		repeating-conic-gradient(#f0f1f3 0% 25%, #fff 0% 50%) 50% / 16px 16px;
+	border: 1px solid var(--qr-redirect-line);
+	border-radius: 10px;
+	display: flex;
+	justify-content: center;
+	margin-bottom: 12px;
+	padding: 20px;
+
+	svg {
+		display: block;
+		height: auto;
+		max-width: 240px;
+		width: 100%;
+	}
+
+	&.is-busy svg {
+		opacity: 0.5;
+	}
+}
+
+.qr-redirect-qr-facts {
+	display: grid;
+	gap: 4px 12px;
+	grid-template-columns: auto 1fr;
+	margin: 0 0 12px;
+
+	dt {
+		color: var(--qr-redirect-muted);
+	}
+
+	dd {
+		font-variant-numeric: tabular-nums;
+		margin: 0;
+	}
+}
+
+.qr-redirect-swatches {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: 1fr 1fr;
+}
+
+.qr-redirect-swatch {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+
+	input[type="color"] {
+		background: none;
+		border: 1px solid var(--qr-redirect-field-border, #c3c4c7);
+		border-radius: 8px;
+		cursor: pointer;
+		height: 40px;
+		padding: 3px;
+		width: 48px;
+	}
+
+	label {
+		display: block;
+		font-size: 11px;
+		font-weight: 500;
+		margin-bottom: 4px;
+		text-transform: uppercase;
+	}
+}
+
+.qr-redirect-segmented {
+	.components-toggle-group-control {
+		width: 100%;
+	}
+}

@@ -1,0 +1,9 @@
+node_modules/
+vendor/
+dist/
+build/
+*.zip
+.DS_Store
+*.log
+*.po~
+.phpunit.result.cache
