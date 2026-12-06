@@ -146,7 +146,7 @@ export default function QrPanel( { linkId, slug, options, onChange } ) {
 						) }
 					/>
 				) : (
-					<span className="qr-redirect-hint">
+					<span className="banco-hint">
 						{ __( 'Drawing…', 'qr-redirect' ) }
 					</span>
 				) }
@@ -197,7 +197,7 @@ export default function QrPanel( { linkId, slug, options, onChange } ) {
 				</dl>
 			) }
 
-			<div className="qr-redirect-fields">
+			<div className="banco-fields">
 				<SelectControl
 					{ ...common }
 					label={ __( 'Error correction', 'qr-redirect' ) }
@@ -401,7 +401,7 @@ export default function QrPanel( { linkId, slug, options, onChange } ) {
 				) }
 			</div>
 
-			<div className="qr-redirect-buttons">
+			<div className="banco-buttons">
 				<Button
 					variant="secondary"
 					onClick={ downloadSvg }

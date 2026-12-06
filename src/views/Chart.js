@@ -168,7 +168,7 @@ export default function Chart( { data, group = 'day' } ) {
 	};
 
 	return (
-		<div className="qr-redirect-chart" ref={ box }>
+		<div className="banco-chart" ref={ box }>
 			{ width > 0 && (
 				<svg
 					width={ width }
@@ -196,7 +196,7 @@ export default function Chart( { data, group = 'day' } ) {
 						<g key={ t }>
 							<line
 								className={
-									'qr-redirect-chart__grid' +
+									'banco-chart__grid' +
 									( t === 0 ? ' is-base' : '' )
 								}
 								x1={ PAD.left }
@@ -205,7 +205,7 @@ export default function Chart( { data, group = 'day' } ) {
 								y2={ y( t ) }
 							/>
 							<text
-								className="qr-redirect-chart__tick"
+								className="banco-chart__tick"
 								x={ PAD.left - 10 }
 								y={ y( t ) }
 								dy="0.32em"
@@ -218,7 +218,7 @@ export default function Chart( { data, group = 'day' } ) {
 					{ xTicks.map( ( i ) => (
 						<text
 							key={ i }
-							className="qr-redirect-chart__tick"
+							className="banco-chart__tick"
 							x={ x( i ) }
 							y={ H - 8 }
 							textAnchor={ anchor( i ) }
@@ -227,18 +227,18 @@ export default function Chart( { data, group = 'day' } ) {
 						</text>
 					) ) }
 					{ area && (
-						<path className="qr-redirect-chart__area" d={ area } />
+						<path className="banco-chart__area" d={ area } />
 					) }
 					{ drawOrder.map( ( s ) => (
 						<path
 							key={ s.key }
-							className={ `qr-redirect-chart__line ${ s.className }` }
+							className={ `banco-chart__line ${ s.className }` }
 							d={ path( s.key ) }
 						/>
 					) ) }
 					{ point && (
 						<line
-							className="qr-redirect-chart__cross"
+							className="banco-chart__cross"
 							x1={ x( active ) }
 							x2={ x( active ) }
 							y1={ PAD.top }
@@ -252,7 +252,7 @@ export default function Chart( { data, group = 'day' } ) {
 							return (
 								<circle
 									key={ s.key }
-									className={ `qr-redirect-chart__dot ${ s.className }` }
+									className={ `banco-chart__dot ${ s.className }` }
 									cx={ x( i ) }
 									cy={ y( data[ i ][ s.key ] ) }
 									r={ 4 }
@@ -299,7 +299,7 @@ export function ChartTable( { data, group } ) {
 		}[ group ] || __( 'Day', 'qr-redirect' );
 	return (
 		<div className="qr-redirect-chart-table">
-			<table className="qr-redirect-table">
+			<table className="banco-table">
 				<thead>
 					<tr>
 						<th>{ first }</th>

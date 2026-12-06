@@ -182,7 +182,7 @@ export default function Links() {
 	const counts = data?.counts || {};
 
 	return (
-		<div className="qr-redirect-app">
+		<div className="banco-app">
 			<Header
 				view="links"
 				title={ __( 'Links', 'qr-redirect' ) }
@@ -199,9 +199,9 @@ export default function Links() {
 				onRemove={ () => setNotice( null ) }
 			/>
 
-			<div className="qr-redirect-toolbar">
+			<div className="banco-toolbar">
 				<div
-					className="qr-redirect-filters"
+					className="banco-filters"
 					role="tablist"
 					aria-label={ __( 'State', 'qr-redirect' ) }
 				>
@@ -212,7 +212,7 @@ export default function Links() {
 							role="tab"
 							aria-selected={ applied.status === key }
 							className={
-								'qr-redirect-filter' +
+								'banco-filter' +
 								( applied.status === key ? ' is-active' : '' )
 							}
 							onClick={ () =>
@@ -291,7 +291,7 @@ export default function Links() {
 				{ data && data.items.length > 0 && (
 					<>
 						{ manage && selected.length > 0 && (
-							<div className="qr-redirect-bulk">
+							<div className="banco-bulk">
 								<span>
 									{ sprintf(
 										/* translators: %d: number of selected links. */ _n(
@@ -334,7 +334,7 @@ export default function Links() {
 								</Button>
 							</div>
 						) }
-						<table className="qr-redirect-table qr-redirect-links">
+						<table className="banco-table qr-redirect-links">
 							<thead>
 								<tr>
 									{ manage && (
@@ -426,7 +426,7 @@ export default function Links() {
 										<td>
 											<span className="qr-redirect-links__short">
 												<a
-													className="qr-redirect-table__primary"
+													className="banco-table__primary"
 													href={
 														manage
 															? pageUrl( 'edit', {
@@ -496,7 +496,7 @@ export default function Links() {
 												: '—' }
 										</td>
 										<td className="is-actions">
-											<div className="qr-redirect-buttons">
+											<div className="banco-buttons">
 												<Button
 													variant="tertiary"
 													size="small"

@@ -232,7 +232,7 @@ export default function Edit() {
 	const slug = draft?.slug.trim().toLowerCase() || '';
 
 	return (
-		<div className="qr-redirect-app">
+		<div className="banco-app">
 			<Header
 				view="edit"
 				title={
@@ -290,7 +290,7 @@ export default function Edit() {
 								'qr-redirect'
 							) }
 						>
-							<div className="qr-redirect-fields">
+							<div className="banco-fields">
 								<div className="qr-redirect-slug">
 									<TextControl
 										{ ...common }
@@ -454,7 +454,7 @@ export default function Edit() {
 								'qr-redirect'
 							) }
 						>
-							<div className="qr-redirect-fields">
+							<div className="banco-fields">
 								<div className="qr-redirect-fields-row">
 									{ UTM.map( ( key ) => (
 										<TextControl
@@ -491,7 +491,7 @@ export default function Edit() {
 									}
 								/>
 								<div>
-									<div className="components-base-control__label qr-redirect-field__label">
+									<div className="components-base-control__label banco-field__label">
 										{ __(
 											'Where people land',
 											'qr-redirect'
@@ -507,7 +507,7 @@ export default function Edit() {
 												{ final[ 2 ] }
 											</>
 										) : (
-											<span className="qr-redirect-hint">
+											<span className="banco-hint">
 												{ __(
 													'Type the destination to see it.',
 													'qr-redirect'

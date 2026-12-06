@@ -26,29 +26,29 @@ const tabList = () =>
 /** The header: icon, name, the page's title, and the views as tabs. */
 export function Header( { view, title, actions } ) {
 	return (
-		<header className="qr-redirect-header">
-			<div className="qr-redirect-header__top">
-				<div className="qr-redirect-brand">
+		<header className="banco-header">
+			<div className="banco-header__top">
+				<div className="banco-brand">
 					<img src={ config.icon } alt="" width="44" height="44" />
 					<div>
-						<span className="qr-redirect-brand__kicker">
+						<span className="banco-brand__kicker">
 							{ sprintf(
 								/* translators: %s: site name. */
 								__( 'QR Redirect · %s', 'qr-redirect' ),
 								config.site
 							) }
 						</span>
-						<h1 className="qr-redirect-brand__title">{ title }</h1>
+						<h1 className="banco-brand__title">{ title }</h1>
 					</div>
 				</div>
 				{ actions && (
-					<div className="qr-redirect-header__actions">
+					<div className="banco-header__actions">
 						{ actions }
 					</div>
 				) }
 			</div>
 			<nav
-				className="qr-redirect-tabs"
+				className="banco-tabs"
 				aria-label={ __( 'QR Redirect sections', 'qr-redirect' ) }
 			>
 				{ tabList().map( ( [ key, label ] ) => {
@@ -59,7 +59,7 @@ export function Header( { view, title, actions } ) {
 							key={ key }
 							href={ pageUrl( key ) }
 							className={
-								'qr-redirect-tab' +
+								'banco-tab' +
 								( active ? ' is-active' : '' )
 							}
 							aria-current={ active ? 'page' : undefined }
@@ -82,23 +82,23 @@ export function Card( {
 	flush = false,
 } ) {
 	return (
-		<section className={ `qr-redirect-card ${ className }` }>
+		<section className={ `banco-card ${ className }` }>
 			{ ( title || actions ) && (
-				<div className="qr-redirect-card__head">
+				<div className="banco-card__head">
 					<div>
 						{ title && (
-							<h2 className="qr-redirect-card__title">
+							<h2 className="banco-card__title">
 								{ title }
 							</h2>
 						) }
 						{ subtitle && (
-							<p className="qr-redirect-card__subtitle">
+							<p className="banco-card__subtitle">
 								{ subtitle }
 							</p>
 						) }
 					</div>
 					{ actions && (
-						<div className="qr-redirect-card__actions">
+						<div className="banco-card__actions">
 							{ actions }
 						</div>
 					) }
@@ -108,8 +108,8 @@ export function Card( {
 				<div
 					className={
 						flush
-							? 'qr-redirect-card__body is-flush'
-							: 'qr-redirect-card__body'
+							? 'banco-card__body is-flush'
+							: 'banco-card__body'
 					}
 				>
 					{ children }
@@ -121,7 +121,7 @@ export function Card( {
 
 export function Loading( { label = __( 'Loading…', 'qr-redirect' ) } ) {
 	return (
-		<div className="qr-redirect-loading">
+		<div className="banco-loading">
 			<Spinner />
 			<span>{ label }</span>
 		</div>
@@ -130,10 +130,10 @@ export function Loading( { label = __( 'Loading…', 'qr-redirect' ) } ) {
 
 export function Empty( { title, children, action } ) {
 	return (
-		<div className="qr-redirect-empty">
-			<p className="qr-redirect-empty__title">{ title }</p>
+		<div className="banco-empty">
+			<p className="banco-empty__title">{ title }</p>
 			{ children && (
-				<p className="qr-redirect-empty__text">{ children }</p>
+				<p className="banco-empty__text">{ children }</p>
 			) }
 			{ action }
 		</div>
@@ -143,7 +143,7 @@ export function Empty( { title, children, action } ) {
 /** A pill: `tone` is one of neutral, good, warn, bad, brand. */
 export function Badge( { tone = 'neutral', children, title } ) {
 	return (
-		<span className={ `qr-redirect-badge is-${ tone }` } title={ title }>
+		<span className={ `banco-badge is-${ tone }` } title={ title }>
 			{ children }
 		</span>
 	);
@@ -170,7 +170,7 @@ export function Pager( { page, pages, onChange } ) {
 		return null;
 	}
 	return (
-		<div className="qr-redirect-pager">
+		<div className="banco-pager">
 			<span>
 				{ sprintf(
 					/* translators: 1: page, 2: pages. */ __(
@@ -214,14 +214,14 @@ export function Sections( { sections, label, children } ) {
 		window.history.replaceState( {}, '', `#${ section }` );
 	}, [ section ] );
 	return (
-		<div className="qr-redirect-settings">
-			<nav className="qr-redirect-side" aria-label={ label }>
+		<div className="banco-settings">
+			<nav className="banco-side" aria-label={ label }>
 				{ sections.map( ( [ key, name ] ) => (
 					<button
 						key={ key }
 						type="button"
 						className={
-							'qr-redirect-side__item' +
+							'banco-side__item' +
 							( section === key ? ' is-active' : '' )
 						}
 						aria-current={ section === key ? 'true' : undefined }
@@ -231,7 +231,7 @@ export function Sections( { sections, label, children } ) {
 					</button>
 				) ) }
 			</nav>
-			<div className="qr-redirect-settings__main">
+			<div className="banco-settings__main">
 				{ children( section ) }
 			</div>
 		</div>
@@ -247,7 +247,7 @@ export function PageNotice( { notice, onRemove } ) {
 		<Notice
 			status={ notice.status }
 			onRemove={ onRemove }
-			className="qr-redirect-notice"
+			className="banco-notice"
 		>
 			{ notice.text }
 		</Notice>

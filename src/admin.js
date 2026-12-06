@@ -2,8 +2,8 @@
  * QR Redirect's admin app: one view per menu item, chosen by `data-view`, as in Concierge,
  * Chiaro, Agenda and Postino. Data comes from the `qr-redirect/v1` API.
  */
-import { createRoot } from '@wordpress/element';
 import domReady from '@wordpress/dom-ready';
+import { mount as bancoMount } from '@frascella-dev/banco-wp-ui-kit';
 
 import Links from './views/Links';
 import Edit from './views/Edit';
@@ -17,6 +17,6 @@ domReady( () => {
 	const mount = document.getElementById( 'qr-redirect-app' );
 	if ( mount ) {
 		const View = VIEWS[ mount.dataset.view ] || Links;
-		createRoot( mount ).render( <View /> );
+		bancoMount( mount.id, View, { appClass: false } );
 	}
 } );

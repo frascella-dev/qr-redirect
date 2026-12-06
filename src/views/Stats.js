@@ -109,17 +109,17 @@ function Bars( { rows, total } ) {
 			  ]
 			: shown;
 	return (
-		<ul className="qr-redirect-bars">
+		<ul className="banco-bars">
 			{ list.map( ( r ) => (
 				<li key={ r.key }>
-					<span className="qr-redirect-bars__label" title={ r.label }>
+					<span className="banco-bars__label" title={ r.label }>
 						{ r.href ? (
 							<a href={ r.href }>{ r.label }</a>
 						) : (
 							r.label
 						) }
 					</span>
-					<span className="qr-redirect-bars__value">
+					<span className="banco-bars__value">
 						<strong>{ formatNumber( r.hits ) }</strong>{ ' ' }
 						{ Math.round(
 							( r.hits / Math.max( 1, total ) ) * 100
@@ -127,7 +127,7 @@ function Bars( { rows, total } ) {
 						%
 					</span>
 					<span
-						className="qr-redirect-bars__track"
+						className="banco-bars__track"
 						aria-hidden="true"
 					>
 						<span
@@ -160,7 +160,7 @@ function Tile( { label, value, previous, days, note } ) {
 		);
 		if ( previous === 0 ) {
 			delta = (
-				<span className="qr-redirect-stat__note">
+				<span className="banco-stat__note">
 					{ value === 0
 						? sprintf(
 								/* translators: %s: "the 30 days before". */ __(
@@ -190,7 +190,7 @@ function Tile( { label, value, previous, days, note } ) {
 				arrow = '↓ ';
 			}
 			delta = (
-				<span className="qr-redirect-stat__note">
+				<span className="banco-stat__note">
 					<Badge tone={ tone }>{ arrow + pct + '%' }</Badge>{ ' ' }
 					{ sprintf(
 						/* translators: 1: a number, 2: "the 30 days before". */ __(
@@ -205,14 +205,14 @@ function Tile( { label, value, previous, days, note } ) {
 		}
 	}
 	return (
-		<div className="qr-redirect-stat">
-			<span className="qr-redirect-stat__label">{ label }</span>
-			<span className="qr-redirect-stat__value">
+		<div className="banco-stat">
+			<span className="banco-stat__label">{ label }</span>
+			<span className="banco-stat__value">
 				{ formatNumber( value ) }
 			</span>
 			{ delta ||
 				( note && (
-					<span className="qr-redirect-stat__note">{ note }</span>
+					<span className="banco-stat__note">{ note }</span>
 				) ) }
 		</div>
 	);
@@ -311,7 +311,7 @@ export default function Stats() {
 	}
 
 	return (
-		<div className="qr-redirect-app">
+		<div className="banco-app">
 			<Header
 				view="stats"
 				title={
@@ -354,7 +354,7 @@ export default function Stats() {
 
 			<div className="qr-redirect-stats-filters">
 				<div
-					className="qr-redirect-filters"
+					className="banco-filters"
 					role="tablist"
 					aria-label={ __( 'Period', 'qr-redirect' ) }
 				>
@@ -365,7 +365,7 @@ export default function Stats() {
 							role="tab"
 							aria-selected={ period === key }
 							className={
-								'qr-redirect-filter' +
+								'banco-filter' +
 								( period === key ? ' is-active' : '' )
 							}
 							onClick={ () => setPeriod( key ) }
@@ -451,7 +451,7 @@ export default function Stats() {
 						</p>
 					) }
 
-					<div className="qr-redirect-kpis">
+					<div className="banco-kpis">
 						<Tile
 							label={ __( 'Openings', 'qr-redirect' ) }
 							value={ totals.hits }
@@ -514,7 +514,7 @@ export default function Stats() {
 						}
 						actions={
 							<div className="qr-redirect-over-time__actions">
-								<ul className="qr-redirect-legend">
+								<ul className="banco-legend">
 									{ series().map( ( s ) => (
 										<li key={ s.key }>
 											<span
@@ -572,7 +572,7 @@ export default function Stats() {
 							{ cards.map( ( [ key, title, rows ] ) => (
 								<Card key={ key } title={ title }>
 									{ rows.length === 0 ? (
-										<p className="qr-redirect-hint">
+										<p className="banco-hint">
 											{ __(
 												'Nothing yet.',
 												'qr-redirect'

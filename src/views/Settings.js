@@ -78,7 +78,7 @@ function Verify() {
 					</Notice>
 					{ result.checks.length > 0 && (
 						<ul
-							className="qr-redirect-checks is-compact"
+							className="banco-checks is-compact"
 							style={ { marginTop: 12 } }
 						>
 							{ result.checks.map( ( c ) => (
@@ -89,7 +89,7 @@ function Verify() {
 									}
 								>
 									<span
-										className="qr-redirect-checks__icon"
+										className="banco-checks__icon"
 										aria-hidden="true"
 									>
 										{ c.ok ? '✓' : '!' }
@@ -171,7 +171,7 @@ export default function Settings() {
 		}qr`;
 
 	return (
-		<div className="qr-redirect-app">
+		<div className="banco-app">
 			<Header
 				view="settings"
 				title={ __( 'Settings', 'qr-redirect' ) }
@@ -185,7 +185,7 @@ export default function Settings() {
 				<Notice
 					status="warning"
 					onRemove={ () => setConflicts( [] ) }
-					className="qr-redirect-notice"
+					className="banco-notice"
 				>
 					{ __(
 						'Without the prefix, these links share an address with something on the site, and answer first:',
@@ -211,7 +211,7 @@ export default function Settings() {
 						<>
 							{ section === 'links' && (
 								<Card title={ __( 'Links', 'qr-redirect' ) }>
-									<div className="qr-redirect-fields">
+									<div className="banco-fields">
 										<TextControl
 											{ ...common }
 											label={ __(
@@ -350,7 +350,7 @@ export default function Settings() {
 										'qr-redirect'
 									) }
 								>
-									<div className="qr-redirect-fields">
+									<div className="banco-fields">
 										<ToggleControl
 											__nextHasNoMarginBottom
 											label={ __(
@@ -437,7 +437,7 @@ export default function Settings() {
 										'qr-redirect'
 									) }
 								>
-									<div className="qr-redirect-fields">
+									<div className="banco-fields">
 										<TextControl
 											{ ...common }
 											type="url"
@@ -474,7 +474,7 @@ export default function Settings() {
 
 							{ section === 'data' && (
 								<Card title={ __( 'Data', 'qr-redirect' ) }>
-									<div className="qr-redirect-fields">
+									<div className="banco-fields">
 										<ToggleControl
 											__nextHasNoMarginBottom
 											label={ __(
@@ -490,7 +490,7 @@ export default function Settings() {
 												set( { delete_data } )
 											}
 										/>
-										<p className="qr-redirect-hint">
+										<p className="banco-hint">
 											{ sprintf(
 												/* translators: %s: version. */ __(
 													'QR Redirect %s',

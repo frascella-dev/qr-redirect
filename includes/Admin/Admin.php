@@ -83,7 +83,7 @@ final class Admin
     public static function render(): void
     {
         $page = sanitize_key(wp_unslash((string) ($_GET['page'] ?? ''))); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which menu page is open; nothing is changed.
-        printf('<div class="wrap qr-redirect-wrap"><div id="qr-redirect-app" data-view="%s"></div></div>', esc_attr(self::views()[$page][0] ?? 'links'));
+        printf('<div class="wrap banco-wrap qr-redirect-wrap"><div id="qr-redirect-app" data-view="%s"></div></div>', esc_attr(self::views()[$page][0] ?? 'links'));
     }
 
     public static function assets(): void
@@ -121,6 +121,6 @@ final class Admin
             }
         });
 
-        add_filter('admin_body_class', static fn (string $classes): string => "$classes qr-redirect-screen");
+        add_filter('admin_body_class', static fn (string $classes): string => "$classes banco-screen qr-redirect-screen");
     }
 }

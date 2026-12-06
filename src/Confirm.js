@@ -13,8 +13,8 @@ export default function Confirm( {
 } ) {
 	return (
 		<Modal title={ title } onRequestClose={ onCancel } size="small">
-			<div className="qr-redirect-modal-lead">{ children }</div>
-			<div className="qr-redirect-modal-actions">
+			<div className="banco-modal-lead">{ children }</div>
+			<div className="banco-modal-actions">
 				<Button variant="tertiary" onClick={ onCancel }>
 					{ __( 'Cancel', 'qr-redirect' ) }
 				</Button>
