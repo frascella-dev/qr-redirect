@@ -1,0 +1,28 @@
+# Left out of the release zip: sources and tooling. The zip ships PHP, lib/ (the QR library,
+# prefixed), languages, assets, build/. Every path is anchored at the plugin's root (/src,
+# not src): lib/chillerlan/php-qrcode/src is the QR library and must ship.
+/.git
+/.github
+/.gitignore
+/.distignore
+/bin
+/design
+/dist
+/docs
+/node_modules
+/src
+/tests
+/vendor
+/composer.json
+/composer.lock
+/package.json
+/package-lock.json
+/phpcs.xml.dist
+/phpstan.neon.dist
+/phpunit.xml.dist
+/.phpunit.result.cache
+/CHANGELOG.md
+*.zip
+/.DS_Store
+/lib/composer
+/lib/autoload.php

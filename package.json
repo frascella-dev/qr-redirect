@@ -1,0 +1,16 @@
+{
+  "name": "qr-redirect",
+  "private": true,
+  "description": "QR Redirect's admin app. `npm run build` writes build/, which is what WordPress loads.",
+  "scripts": {
+    "build": "wp-scripts build src/admin.js --output-path=build",
+    "start": "wp-scripts start src/admin.js --output-path=build",
+    "lint:js": "wp-scripts lint-js src"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.0.0"
+  },
+  "dependencies": {
+    "@frascella-dev/banco-wp-ui-kit": "github:frascella-dev/banco-wp-ui-kit#v0.2.2"
+  }
+}

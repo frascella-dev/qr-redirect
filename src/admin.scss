@@ -1,0 +1,355 @@
+// qr-redirect's admin: Banco (the frascella.dev plugins' UI kit) and what is only qr-redirect's.
+// The kit's rules come from @frascella-dev/banco-wp-ui-kit; this file keeps the plugin's own pieces.
+
+@use '@frascella-dev/banco-wp-ui-kit/scss/banco';
+
+body.qr-redirect-screen {
+	--banco-brand: #9c5d00;
+	--banco-brand-soft: #fdf1dc;
+}
+
+/* Lists -------------------------------------------------------------------- */
+.qr-redirect-toolbar__search {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.qr-redirect-toolbar__search .components-base-control {
+  width: 220px;
+}
+
+/* Settings ----------------------------------------------------------------- */
+
+.qr-redirect-code {
+  background: #2a0a1a;
+  border-radius: 10px;
+  color: #fde6ef;
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 0;
+  max-height: 480px;
+  overflow: auto;
+  padding: 16px 18px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.qr-redirect-code.is-light {
+  background: var(--banco-soft);
+  border: 1px solid var(--banco-line);
+  color: var(--banco-ink);
+}
+
+/* Fields ------------------------------------------------------------------- */
+.banco-app {
+  --qr-redirect-field-ring: 0 0 0 3px rgba(156, 93, 0, 0.18);
+}
+
+/* Statistics ---------------------------------------------------------------- */
+.qr-redirect-screen {
+  --qr-redirect-series-hits: #9c5d00;
+  --qr-redirect-series-visitors: #257de0;
+}
+
+.qr-redirect-stats-filters {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.qr-redirect-stats-filters__dates {
+  align-items: center;
+  color: var(--banco-muted);
+  display: flex;
+  gap: 8px;
+}
+.qr-redirect-stats-filters__dates .components-base-control {
+  width: 160px;
+}
+.qr-redirect-stats-filters__link {
+  min-width: 200px;
+}
+.qr-redirect-stats-filters__range {
+  color: var(--banco-muted);
+  font-size: 13px;
+  margin-left: auto;
+}
+
+.qr-redirect-stats {
+  transition: opacity 0.15s;
+}
+.qr-redirect-stats.is-busy {
+  opacity: 0.55;
+}
+.qr-redirect-stats__link {
+  align-items: center;
+  color: var(--banco-muted);
+  display: flex;
+  gap: 8px;
+  margin: -6px 0 16px;
+  min-width: 0;
+}
+.qr-redirect-stats__target {
+  max-width: 60ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qr-redirect-over-time__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.qr-redirect-chart__key {
+  border-radius: 2px;
+  display: inline-block;
+  flex: none;
+  height: 3px;
+  width: 14px;
+}
+.qr-redirect-chart__key.is-hits {
+  background: var(--qr-redirect-series-hits);
+}
+.qr-redirect-chart__key.is-visitors {
+  background: var(--qr-redirect-series-visitors);
+}
+.qr-redirect-chart__tip {
+  background: #fff;
+  border: 1px solid var(--banco-line);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  min-width: 170px;
+  padding: 8px 12px;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.qr-redirect-chart__tip-title {
+  color: var(--banco-muted);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.qr-redirect-chart__tip-row {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+.qr-redirect-chart__tip-row strong {
+  font-variant-numeric: tabular-nums;
+  min-width: 2ch;
+}
+.qr-redirect-chart__tip-row span:last-child {
+  color: var(--banco-muted);
+}
+
+.qr-redirect-chart-table {
+  margin: 0 -22px -22px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.qr-redirect-chart-table .is-number {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.qr-redirect-breakdowns {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.qr-redirect-breakdowns > .banco-card {
+  margin: 0;
+}
+.qr-redirect-breakdowns .banco-card__body {
+  padding-top: 14px;
+}
+.qr-redirect-bars__fill {
+  background: var(--qr-redirect-series-hits);
+  border-radius: 999px;
+  display: block;
+  height: 100%;
+  min-width: 4px;
+}
+
+/* Links list --------------------------------------------------------------- */
+.banco-table.qr-redirect-links th.is-check,
+.banco-table.qr-redirect-links td.is-check {
+  padding-right: 0;
+  white-space: nowrap;
+  width: 1%;
+}
+.banco-table.qr-redirect-links th.is-check + th,
+.banco-table.qr-redirect-links td.is-check + td {
+  white-space: normal;
+  width: 100%;
+}
+.banco-table.qr-redirect-links .is-check input {
+  margin: 0;
+}
+.banco-table.qr-redirect-links .qr-redirect-links__short {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+.banco-table.qr-redirect-links .qr-redirect-links__target {
+  color: var(--banco-faint);
+  display: block;
+  font-size: 13px;
+  margin-top: 2px;
+  max-width: 52ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.banco-table.qr-redirect-links .is-number {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.banco-table.qr-redirect-links tr.is-inactive .banco-table__primary {
+  color: var(--banco-faint);
+}
+
+/* Editor ------------------------------------------------------------------- */
+.qr-redirect-editor {
+  align-items: start;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) 400px;
+}
+.qr-redirect-editor > div > .banco-card:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 1200px) {
+  .qr-redirect-editor {
+    grid-template-columns: 1fr;
+  }
+}
+
+.qr-redirect-fields-row {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.qr-redirect-slug__status {
+  align-items: center;
+  display: flex;
+  font-size: 13px;
+  gap: 6px;
+  margin-top: 8px;
+}
+.qr-redirect-slug__status.is-ok {
+  color: var(--banco-green);
+}
+.qr-redirect-slug__status.is-bad {
+  color: var(--banco-red);
+}
+.qr-redirect-slug__status.is-checking {
+  color: var(--banco-muted);
+}
+
+.qr-redirect-url {
+  background: var(--banco-soft);
+  border: 1px solid var(--banco-line);
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+}
+.qr-redirect-url mark {
+  background: var(--banco-brand-soft);
+  border-radius: 3px;
+  color: var(--banco-brand);
+  padding: 0 2px;
+}
+
+.qr-redirect-panel {
+  position: sticky;
+  top: 52px;
+}
+@media (max-width: 1200px) {
+  .qr-redirect-panel {
+    position: static;
+  }
+}
+
+.qr-redirect-qr {
+  align-items: center;
+  background: repeating-conic-gradient(#f0f1f3 0% 25%, #fff 0% 50%) 50%/16px 16px;
+  border: 1px solid var(--banco-line);
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  padding: 20px;
+}
+.qr-redirect-qr svg {
+  display: block;
+  height: auto;
+  max-width: 240px;
+  width: 100%;
+}
+.qr-redirect-qr.is-busy svg {
+  opacity: 0.5;
+}
+
+.qr-redirect-qr-facts {
+  display: grid;
+  gap: 4px 12px;
+  grid-template-columns: auto 1fr;
+  margin: 0 0 12px;
+}
+.qr-redirect-qr-facts dt {
+  color: var(--banco-muted);
+}
+.qr-redirect-qr-facts dd {
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.qr-redirect-swatches {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.qr-redirect-swatch {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+.qr-redirect-swatch input[type=color] {
+  background: none;
+  border: 1px solid var(--banco-field-border, #c3c4c7);
+  border-radius: 8px;
+  cursor: pointer;
+  height: 40px;
+  padding: 3px;
+  width: 48px;
+}
+.qr-redirect-swatch label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.banco-chart__line.is-hits {
+	stroke: var(--qr-redirect-series-hits);
+}
+.banco-chart__line.is-visitors {
+	stroke: var(--qr-redirect-series-visitors);
+}
+.banco-chart__dot.is-hits {
+	fill: var(--qr-redirect-series-hits);
+}
+.banco-chart__dot.is-visitors {
+	fill: var(--qr-redirect-series-visitors);
+}

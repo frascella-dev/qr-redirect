@@ -1,0 +1,127 @@
+# Lint, static analysis, the admin app's build and the PHPUnit suite (QR codes decoded back
+# included) on every push and pull request, across the PHP and WordPress versions QR Redirect
+# supports; then the suite again with Polylang.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - name: The QR library in lib/ is the prefixed copy of composer.lock's
+        run: git diff --exit-code -- lib/chillerlan
+      - name: PHP_CodeSniffer
+        run: vendor/bin/phpcs
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+  admin-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build the admin app
+        run: npm run build
+
+  test:
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.wp == 'nightly' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.3', wp: '6.6' }
+          - { php: '8.3', wp: '7.1' }
+          - { php: '8.4', wp: '7.1' }
+          - { php: '8.4', wp: 'nightly' }
+    name: PHP ${{ matrix.php }} · WP ${{ matrix.wp }}
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      WP_CORE_DIR: /tmp/wordpress
+      WP_TESTS_DB_HOST: 127.0.0.1:3306
+      WP_TESTS_DB_USER: root
+      WP_TESTS_DB_PASSWORD: root
+      WP_TESTS_DB_NAME: wordpress_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, dom, mbstring, intl, gd
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - name: WordPress ${{ matrix.wp }} and its test library
+        run: |
+          if [ "${{ matrix.wp }}" = "nightly" ]; then
+            curl -sSL https://wordpress.org/nightly-builds/wordpress-latest.zip -o /tmp/wp.zip
+            unzip -q /tmp/wp.zip -d /tmp
+            composer require --dev "wp-phpunit/wp-phpunit:dev-master" --no-interaction -W --no-scripts
+          else
+            curl -sSL "https://wordpress.org/wordpress-${{ matrix.wp }}.tar.gz" | tar xz -C /tmp
+            composer require --dev "wp-phpunit/wp-phpunit:${{ matrix.wp }}.*" --no-interaction -W --no-scripts
+          fi
+      - name: PHPUnit
+        run: vendor/bin/phpunit
+
+  polylang:
+    runs-on: ubuntu-latest
+    name: With Polylang
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      WP_CORE_DIR: /tmp/wordpress
+      WP_TESTS_DB_HOST: 127.0.0.1:3306
+      WP_TESTS_DB_USER: root
+      WP_TESTS_DB_PASSWORD: root
+      WP_TESTS_DB_NAME: wordpress_test
+      QR_REDIRECT_TEST_PLUGINS: polylang/polylang.php
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, dom, mbstring, intl, gd
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - name: WordPress 7.1, its test library and Polylang
+        run: |
+          curl -sSL "https://wordpress.org/wordpress-7.1.tar.gz" | tar xz -C /tmp
+          composer require --dev "wp-phpunit/wp-phpunit:7.1.*" --no-interaction -W --no-scripts
+          curl -sSL "https://downloads.wordpress.org/plugin/polylang.latest-stable.zip" -o /tmp/polylang.zip
+          unzip -q /tmp/polylang.zip -d /tmp/wordpress/wp-content/plugins
+      - name: PHPUnit with Polylang
+        run: vendor/bin/phpunit
