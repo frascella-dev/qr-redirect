@@ -7,12 +7,12 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import {
 	Button,
 	Notice,
-	SelectControl,
 	TextControl,
 	TextareaControl,
 	ToggleControl,
 } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
+import { SelectField } from '@frascella-dev/banco-wp-ui-kit';
 
 import {
 	config,
@@ -386,7 +386,7 @@ export default function Edit() {
 									placeholder="https://"
 								/>
 
-								<SelectControl
+								<SelectField
 									{ ...common }
 									label={ __(
 										'Redirect code',

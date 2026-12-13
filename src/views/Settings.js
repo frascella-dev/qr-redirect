@@ -6,11 +6,11 @@ import { useEffect, useState } from '@wordpress/element';
 import {
 	Button,
 	Notice,
-	SelectControl,
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
+import { SelectField } from '@frascella-dev/banco-wp-ui-kit';
 
 import { errorMessage, get, post } from '../api';
 import {
@@ -249,7 +249,7 @@ export default function Settings() {
 												) }
 											</Notice>
 										) }
-										<SelectControl
+										<SelectField
 											{ ...common }
 											label={ __(
 												'Redirect code for new links',
@@ -366,7 +366,7 @@ export default function Settings() {
 												set( { exclude_bots } )
 											}
 										/>
-										<SelectControl
+										<SelectField
 											{ ...common }
 											label={ __(
 												'Keep openings for',

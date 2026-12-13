@@ -9,11 +9,11 @@ import {
 	Button,
 	Notice,
 	RangeControl,
-	SelectControl,
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
+import { ColorField, NumberField, SelectField } from '@frascella-dev/banco-wp-ui-kit';
 
 import { config, errorMessage, formatNumber, post, restUrl } from '../api';
 import { Card, common } from '../components';
@@ -59,23 +59,9 @@ const asQuery = ( o ) => ( {
 	src: o.src,
 } );
 
+/** A colour of the code: Banco's colour field (the system's picker, and the code to type). */
 function Swatch( { label, value, onChange } ) {
-	const id =
-		'qr-redirect-colour-' + label.replace( /\W+/g, '-' ).toLowerCase();
-	return (
-		<div className="qr-redirect-swatch">
-			<div>
-				<label htmlFor={ id }>{ label }</label>
-				<input
-					id={ id }
-					type="color"
-					value={ value }
-					onChange={ ( e ) => onChange( e.target.value ) }
-				/>
-			</div>
-			<code>{ value }</code>
-		</div>
-	);
+	return <ColorField label={ label } value={ value } onChange={ onChange } />;
 }
 
 export default function QrPanel( { linkId, slug, options, onChange } ) {
@@ -198,7 +184,7 @@ export default function QrPanel( { linkId, slug, options, onChange } ) {
 			) }
 
 			<div className="banco-fields">
-				<SelectControl
+				<SelectField
 					{ ...common }
 					label={ __( 'Error correction', 'qr-redirect' ) }
 					value={ options.ecc }
@@ -273,7 +259,7 @@ export default function QrPanel( { linkId, slug, options, onChange } ) {
 				) }
 
 				<div className="qr-redirect-fields-row">
-					<SelectControl
+					<SelectField
 						{ ...common }
 						label={ __( 'Modules', 'qr-redirect' ) }
 						value={ options.module_style }
@@ -289,7 +275,7 @@ export default function QrPanel( { linkId, slug, options, onChange } ) {
 						] }
 						onChange={ ( module_style ) => set( { module_style } ) }
 					/>
-					<SelectControl
+					<SelectField
 						{ ...common }
 						label={ __( 'Corners', 'qr-redirect' ) }
 						value={ options.finder_style }
@@ -375,8 +361,7 @@ export default function QrPanel( { linkId, slug, options, onChange } ) {
 					onChange={ ( margin ) => set( { margin: margin ?? 4 } ) }
 				/>
 
-				<TextControl
-					type="number"
+				<NumberField
 					{ ...common }
 					label={ __(
 						'Printed size, margin included (mm)',

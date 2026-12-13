@@ -9,8 +9,9 @@
  *                countries, languages: ranked bars, one hue, the tail folded into "Other"
  */
 import { useEffect, useState } from '@wordpress/element';
-import { Button, SelectControl, TextControl } from '@wordpress/components';
+import { Button } from '@wordpress/components';
 import { __, _n, sprintf } from '@wordpress/i18n';
+import { DateField, SelectField } from '@frascella-dev/banco-wp-ui-kit';
 
 import {
 	config,
@@ -376,9 +377,8 @@ export default function Stats() {
 				</div>
 				{ period === 'custom' && (
 					<div className="qr-redirect-stats-filters__dates">
-						<TextControl
+						<DateField
 							{ ...common }
-							type="date"
 							label={ __( 'From', 'qr-redirect' ) }
 							hideLabelFromVision
 							value={ custom.from }
@@ -388,9 +388,8 @@ export default function Stats() {
 							}
 						/>
 						<span aria-hidden="true">–</span>
-						<TextControl
+						<DateField
 							{ ...common }
-							type="date"
 							label={ __( 'To', 'qr-redirect' ) }
 							hideLabelFromVision
 							value={ custom.to }
@@ -401,7 +400,7 @@ export default function Stats() {
 						/>
 					</div>
 				) }
-				<SelectControl
+				<SelectField
 					{ ...common }
 					className="qr-redirect-stats-filters__link"
 					hideLabelFromVision

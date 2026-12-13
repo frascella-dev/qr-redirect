@@ -1,6 +1,7 @@
 /** A confirmation in a modal, as Concierge's "Undo anyway" and Agenda's deletions. */
-import { Button, Modal } from '@wordpress/components';
+import { Button } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
+import { Modal } from '@frascella-dev/banco-wp-ui-kit';
 
 export default function Confirm( {
 	title,
