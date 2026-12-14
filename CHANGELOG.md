@@ -1,11 +1,11 @@
 # Changelog
 
-## 1.0.0 — 2026-12-04
+## 1.0.0 — 2026-12-14
 
 The first version.
 
 - **The admin on Banco**, the UI kit the frascella.dev plugins share (`@frascella-dev/banco-wp-ui-kit`
-  0.2.0), instead of a copy of it kept in the plugin.
+  0.3.0: its selects, pickers and empty rows), instead of a copy of it kept in the plugin.
 
 - **Short links on your own domain**: `/qr` (or `/<prefix>/qr`) redirects with 302, 307 or 301
   to a destination you can change at any time, adding UTM parameters the destination does not
